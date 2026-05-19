@@ -59,7 +59,9 @@ export default function AboutPage() {
                 <p className="text-muted text-sm">Languages</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {about.languages.map((language) => (
-                    <Badge key={language}>{language}</Badge>
+                    <Badge key={language} variant="tag">
+                      {language}
+                    </Badge>
                   ))}
                 </div>
               </div>

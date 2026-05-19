@@ -2,6 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { SectionHeading } from '@/components/home/section-heading';
+import { ExternalLinkIcon } from '@/components/icons/external-link-icon';
+import { GitHubIcon } from '@/components/icons/github-icon';
+import { LinkedInIcon } from '@/components/icons/linkedin-icon';
+import { MailIcon } from '@/components/icons/mail-icon';
 import { ButtonLink } from '@/components/ui/button-link';
 import { Card } from '@/components/ui/card';
 import { Container } from '@/components/ui/container';
@@ -40,30 +44,47 @@ export default function ContactPage() {
             </p>
             <div className="mt-6 grid gap-5">
               <div>
-                <p className="text-muted text-sm">Email</p>
+                <p className="text-muted mb-1 text-sm">Email</p>
                 <Link
                   href={`mailto:${person.email}`}
-                  className="focus-visible:outline-accent mt-1 block text-lg font-semibold break-all hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+                  className="focus-visible:outline-accent inline-flex items-center gap-2.5 text-lg font-semibold break-all hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
+                  <MailIcon size="sm" className="text-accent-strong shrink-0" />
                   {person.email}
                 </Link>
               </div>
               <div>
-                <p className="text-muted text-sm">LinkedIn</p>
+                <p className="text-muted mb-1 text-sm">LinkedIn</p>
                 <Link
                   href={person.linkedin}
-                  className="focus-visible:outline-accent mt-1 block text-lg font-semibold break-words hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+                  className="focus-visible:outline-accent inline-flex items-center gap-2.5 text-lg font-semibold break-words hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
-                  walid-bin-ataur-rahman-akash
+                  <LinkedInIcon
+                    size="sm"
+                    className="text-accent-strong shrink-0"
+                  />
+                  <span className="min-w-0">walid-bin-ataur-rahman-akash</span>
+                  <ExternalLinkIcon
+                    size="sm"
+                    className="text-muted shrink-0 opacity-70"
+                  />
                 </Link>
               </div>
               <div>
-                <p className="text-muted text-sm">GitHub</p>
+                <p className="text-muted mb-1 text-sm">GitHub</p>
                 <Link
                   href={person.github}
-                  className="focus-visible:outline-accent mt-1 block text-lg font-semibold break-words hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+                  className="focus-visible:outline-accent inline-flex items-center gap-2.5 text-lg font-semibold break-words hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
-                  github.com/WalidAkash
+                  <GitHubIcon
+                    size="sm"
+                    className="text-accent-strong shrink-0"
+                  />
+                  <span className="min-w-0">github.com/WalidAkash</span>
+                  <ExternalLinkIcon
+                    size="sm"
+                    className="text-muted shrink-0 opacity-70"
+                  />
                 </Link>
               </div>
               <div>
@@ -91,13 +112,26 @@ export default function ContactPage() {
               ))}
             </div>
             <div className="mt-6 flex flex-col gap-3 xl:flex-row">
-              <ButtonLink href={`mailto:${person.email}`}>
+              <ButtonLink
+                href={`mailto:${person.email}`}
+                startIcon={<MailIcon size="sm" />}
+              >
                 Send email
               </ButtonLink>
-              <ButtonLink href={person.linkedin} variant="secondary">
+              <ButtonLink
+                href={person.linkedin}
+                variant="secondary"
+                startIcon={<LinkedInIcon size="sm" />}
+                endIcon={<ExternalLinkIcon size="sm" className="opacity-70" />}
+              >
                 View LinkedIn
               </ButtonLink>
-              <ButtonLink href={person.github} variant="secondary">
+              <ButtonLink
+                href={person.github}
+                variant="secondary"
+                startIcon={<GitHubIcon size="sm" />}
+                endIcon={<ExternalLinkIcon size="sm" className="opacity-70" />}
+              >
                 View GitHub
               </ButtonLink>
             </div>

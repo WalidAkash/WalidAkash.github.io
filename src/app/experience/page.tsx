@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 
+import { DsiLogoMark } from '@/components/branding/dsi-logo-mark';
 import { SectionHeading } from '@/components/home/section-heading';
 import { Card } from '@/components/ui/card';
 import { Container } from '@/components/ui/container';
@@ -36,12 +37,19 @@ export default function ExperiencePage() {
             <Card key={`${role.company}-${role.title}`} className="p-6 sm:p-8">
               <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
                 <div>
-                  <p className="text-accent font-mono text-sm tracking-[0.18em] uppercase">
-                    {role.period}
-                  </p>
-                  <h2 className="mt-4 text-3xl font-semibold">{role.title}</h2>
-                  <p className="text-muted mt-2">{role.company}</p>
-                  <p className="text-muted mt-2 text-sm">{role.tenure}</p>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <DsiLogoMark className="h-9 sm:h-10" />
+                    <div className="min-w-0">
+                      <p className="text-accent font-mono text-sm tracking-[0.18em] uppercase">
+                        {role.period}
+                      </p>
+                      <h2 className="mt-3 text-3xl font-semibold">
+                        {role.title}
+                      </h2>
+                      <p className="text-muted mt-2">{role.company}</p>
+                      <p className="text-muted mt-2 text-sm">{role.tenure}</p>
+                    </div>
+                  </div>
                   <p className="text-muted mt-5 leading-7">{role.summary}</p>
                 </div>
 

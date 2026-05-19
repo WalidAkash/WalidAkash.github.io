@@ -46,7 +46,9 @@ export default function ProjectsPage() {
                   <p className="text-muted mt-4 leading-7">{project.summary}</p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
-                      <Badge key={tag}>{tag}</Badge>
+                      <Badge key={tag} variant="tag">
+                        {tag}
+                      </Badge>
                     ))}
                   </div>
                 </div>
@@ -57,6 +59,7 @@ export default function ProjectsPage() {
                     eyebrow="Scope"
                     title="Key responsibilities"
                     description="Project bullets are structured to be easy to replace with client-safe, metrics-backed portfolio copy later."
+                    showSpecMark={false}
                   />
                   <div className="mt-6 grid gap-3">
                     {project.responsibilities.map((item) => (

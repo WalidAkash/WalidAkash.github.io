@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: 'Walid Akash Portfolio',
-  author: 'Walid Akash',
+  author: 'Walid Bin Ataur Rahman Akash',
   description:
     'Personal portfolio for Walid Akash, a Design and Verification Engineer focused on ASIC, FPGA, SystemVerilog, UVM, and coverage-driven verification.',
   url: 'https://WalidAkash.github.io',

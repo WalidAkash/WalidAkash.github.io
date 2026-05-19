@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 
+import { DsiLogoMark } from '@/components/branding/dsi-logo-mark';
 import { SectionHeading } from '@/components/home/section-heading';
+import { MailIcon } from '@/components/icons/mail-icon';
+import { SpecMarkIcon } from '@/components/icons/spec-mark-icon';
 import { Badge } from '@/components/ui/badge';
 import { ButtonLink } from '@/components/ui/button-link';
 import { Card } from '@/components/ui/card';
@@ -11,7 +14,7 @@ import { createMetadata } from '@/lib/seo';
 import { withBasePath } from '@/lib/utils';
 
 export const metadata: Metadata = createMetadata({
-  title: 'Design Verification Portfolio',
+  title: 'Walid Bin Ataur Rahman Akash',
   description:
     'Portfolio of Walid Akash, a Design Verification Engineer focused on ASIC, FPGA, SystemVerilog, UVM, assertions, and coverage-driven verification.',
   path: '/',
@@ -23,55 +26,67 @@ export default function Home() {
   return (
     <>
       <Section className="py-16 sm:py-20 lg:py-28">
-        <Container className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="max-w-3xl">
-            <Badge>{hero.eyebrow}</Badge>
-            <h1 className="text-foreground mt-5 text-4xl leading-tight font-semibold sm:text-5xl lg:text-6xl">
-              {hero.title}
-            </h1>
-            <p className="text-accent-strong mt-4 font-mono text-lg font-semibold tracking-[0.12em] uppercase">
-              {hero.role}
-            </p>
-            <p className="text-muted mt-6 max-w-2xl text-lg leading-8">
-              {hero.description}
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              {hero.actions.map((action) => (
-                <ButtonLink
-                  key={action.href}
-                  href={action.href}
-                  variant={action.variant}
-                >
-                  {action.label}
-                </ButtonLink>
-              ))}
-            </div>
-            <div className="border-line bg-surface/80 mt-10 grid overflow-hidden border shadow-lg shadow-black/5 sm:max-w-2xl sm:grid-cols-3 dark:shadow-black/20">
-              {hero.stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="border-line border-t p-5 first:border-t-0 sm:border-t-0 sm:border-l sm:first:border-l-0"
-                >
-                  <p className="text-accent-strong font-mono text-lg font-semibold">
-                    {stat.value}
-                  </p>
-                  <p className="text-muted mt-2 text-sm font-semibold">
-                    {stat.label}
-                  </p>
+        <Container className="relative grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
+          <div className="border-line bg-surface/50 relative z-10 max-w-3xl border p-6 shadow-[0_24px_80px_-48px_rgb(0_0_0_/40%)] sm:p-8 lg:-translate-x-1">
+            <div className="flex gap-3 sm:gap-4">
+              <SpecMarkIcon
+                className="text-accent-strong mt-1 shrink-0 opacity-85"
+                size="md"
+              />
+              <div className="min-w-0">
+                <Badge>{hero.eyebrow}</Badge>
+                <h1 className="text-foreground mt-5 text-4xl leading-[1.08] font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+                  {hero.title}
+                </h1>
+                <p className="text-accent-strong mt-4 font-mono text-lg font-semibold tracking-[0.12em] uppercase">
+                  {hero.role}
+                </p>
+                <p className="text-muted mt-6 max-w-2xl text-lg leading-8">
+                  {hero.description}
+                </p>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  {hero.actions.map((action) => (
+                    <ButtonLink
+                      key={action.href}
+                      href={action.href}
+                      variant={action.variant}
+                    >
+                      {action.label}
+                    </ButtonLink>
+                  ))}
                 </div>
-              ))}
+                <div className="spec-readout border-line bg-background/70 mt-10 grid overflow-hidden border sm:max-w-2xl sm:grid-cols-3">
+                  {hero.stats.map((stat) => (
+                    <div
+                      key={stat.label}
+                      className="border-line relative border-t p-5 first:border-t-0 sm:border-t-0 sm:border-l sm:first:border-l-0"
+                    >
+                      <p className="text-accent-strong font-mono text-lg font-semibold tabular-nums">
+                        {stat.value}
+                      </p>
+                      <p className="text-muted mt-2 text-xs font-semibold tracking-wide uppercase">
+                        {stat.label}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 
           <aside
             aria-label="Walid Bin Ataur Rahman Akash profile photo"
-            className="relative mx-auto aspect-square w-full max-w-sm sm:max-w-md lg:max-w-lg"
+            className="relative z-0 mx-auto aspect-square w-full max-w-sm sm:max-w-md lg:mr-0 lg:-ml-4 lg:max-w-lg"
           >
             <div
               aria-hidden="true"
-              className="bg-surface-strong border-line absolute inset-8 rounded-full border"
+              className="border-accent/35 from-accent/15 absolute -inset-3 rounded-full bg-gradient-to-br to-transparent sm:-inset-4"
             />
-            <div className="border-line bg-surface relative h-full overflow-hidden rounded-full border shadow-lg shadow-black/5 dark:shadow-black/20">
+            <div
+              aria-hidden="true"
+              className="bg-surface-strong border-line absolute inset-6 rounded-full border sm:inset-8"
+            />
+            <div className="border-line bg-surface relative h-full overflow-hidden rounded-full border shadow-[0_20px_60px_-28px_rgb(0_0_0_/45%)]">
               {/* Using a plain image here keeps the exported asset path correct on GitHub Pages. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -122,7 +137,9 @@ export default function Home() {
                 <h3 className="text-xl font-semibold">{group.label}</h3>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {group.items.map((item) => (
-                    <Badge key={item}>{item}</Badge>
+                    <Badge key={item} variant="tag">
+                      {item}
+                    </Badge>
                   ))}
                 </div>
               </Card>
@@ -148,7 +165,9 @@ export default function Home() {
                 </p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
-                    <Badge key={tag}>{tag}</Badge>
+                    <Badge key={tag} variant="tag">
+                      {tag}
+                    </Badge>
                   ))}
                 </div>
               </Card>
@@ -169,12 +188,21 @@ export default function Home() {
             title={experience.title}
           />
           <Card className="p-6">
-            <p className="text-accent font-mono text-sm tracking-[0.18em] uppercase">
-              {experience.duration}
-            </p>
-            <h3 className="mt-4 text-2xl font-semibold">{experience.role}</h3>
-            <p className="text-muted mt-1">{experience.company}</p>
-            <p className="text-muted mt-5 leading-7">{experience.summary}</p>
+            <div className="flex flex-wrap items-start gap-4">
+              <DsiLogoMark className="h-9 shrink-0 sm:h-10" />
+              <div className="min-w-0 flex-1">
+                <p className="text-accent font-mono text-sm tracking-[0.18em] uppercase">
+                  {experience.duration}
+                </p>
+                <h3 className="mt-3 text-2xl font-semibold">
+                  {experience.role}
+                </h3>
+                <p className="text-muted mt-1">{experience.company}</p>
+                <p className="text-muted mt-5 leading-7">
+                  {experience.summary}
+                </p>
+              </div>
+            </div>
           </Card>
         </Container>
       </Section>
@@ -190,7 +218,12 @@ export default function Home() {
               description={contact.description}
             />
             <div className="flex flex-col gap-3 lg:w-52 lg:flex-col">
-              <ButtonLink href={contact.email}>Email Walid</ButtonLink>
+              <ButtonLink
+                href={contact.email}
+                startIcon={<MailIcon size="sm" />}
+              >
+                Email Walid
+              </ButtonLink>
               <ButtonLink href="/contact" variant="secondary">
                 Contact page
               </ButtonLink>

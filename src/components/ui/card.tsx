@@ -14,7 +14,10 @@ export function Card({
   return (
     <Component
       className={cn(
-        'border-line bg-surface/80 border shadow-lg shadow-black/5 dark:shadow-black/20',
+        'spec-readout border-line bg-surface/90 relative overflow-hidden border',
+        'shadow-[0_12px_40px_-24px_rgb(0_0_0_/35%)] dark:shadow-[0_16px_48px_-20px_rgb(0_0_0_/55%)]',
+        'before:border-accent before:pointer-events-none before:absolute before:top-0 before:left-0 before:z-0 before:h-3 before:w-3 before:border-t-2 before:border-l-2',
+        'after:border-accent after:pointer-events-none after:absolute after:right-0 after:bottom-0 after:z-0 after:h-3 after:w-3 after:border-r-2 after:border-b-2',
         className,
       )}
       {...props}

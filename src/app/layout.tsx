@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
 
 import { Footer } from '@/components/layout/footer';
@@ -9,16 +9,18 @@ import { siteConfig } from '@/config/site';
 import { withBasePath } from '@/lib/utils';
 import './globals.css';
 
-const sans = Geist({
+const sans = IBM_Plex_Sans({
   subsets: ['latin'],
   variable: '--font-sans',
   display: 'swap',
+  weight: ['400', '500', '600', '700'],
 });
 
-const mono = Geist_Mono({
+const mono = IBM_Plex_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
   display: 'swap',
+  weight: ['400', '500', '600', '700'],
 });
 
 export const metadata: Metadata = createSiteMetadata();
@@ -27,8 +29,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f6f7f2' },
-    { media: '(prefers-color-scheme: dark)', color: '#0c0f0d' },
+    { media: '(prefers-color-scheme: light)', color: '#e6eae3' },
+    { media: '(prefers-color-scheme: dark)', color: '#080b09' },
   ],
 };
 
@@ -73,7 +75,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         >
           Skip to main content
         </a>
-        <div className="flex min-h-screen flex-col">
+        <div className="document-shell flex min-h-screen flex-col">
           <Navbar />
           <main id="main-content" className="flex-1">
             {children}

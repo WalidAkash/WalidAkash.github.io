@@ -1,47 +1,50 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 
-import { siteConfig } from '@/config/site';
-
-type Theme = 'light' | 'dark';
-
-function getPreferredTheme(): Theme {
-  if (typeof window === 'undefined') {
-    return 'dark';
-  }
-
-  const storedTheme = window.localStorage.getItem(siteConfig.themeStorageKey);
-
-  if (storedTheme === 'light' || storedTheme === 'dark') {
-    return storedTheme;
-  }
-
-  return window.matchMedia('(prefers-color-scheme: light)').matches
-    ? 'light'
-    : 'dark';
-}
+import { MoonIcon } from '@/components/icons/moon-icon';
+import { SunIcon } from '@/components/icons/sun-icon';
+import {
+  applyTheme,
+  getServerThemeSnapshot,
+  getThemeSnapshot,
+  subscribeTheme,
+} from '@/lib/theme-store';
+import { cn } from '@/lib/utils';
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>(() => getPreferredTheme());
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
     document.documentElement.dataset.theme = theme;
-    window.localStorage.setItem(siteConfig.themeStorageKey, theme);
   }, [theme]);
+
+  const isDark = theme === 'dark';
+  const nextLabel = isDark ? 'Switch to light mode' : 'Switch to dark mode';
 
   return (
     <button
       type="button"
-      onClick={() =>
-        setTheme((currentTheme) => (currentTheme === 'dark' ? 'light' : 'dark'))
-      }
-      className="border-line bg-surface text-foreground hover:border-accent focus-visible:outline-accent min-h-10 border px-3 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+      onClick={() => applyTheme(isDark ? 'light' : 'dark')}
+      className={cn(
+        'border-line bg-surface text-foreground hover:border-accent focus-visible:outline-accent inline-flex min-h-10 items-center gap-2 border px-3 text-sm font-semibold transition duration-200 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4',
+      )}
+      aria-label={nextLabel}
       suppressHydrationWarning
     >
-      {theme === 'dark' ? 'Light' : 'Dark'}
+      {isDark ? (
+        <SunIcon size="sm" className="text-accent-strong" />
+      ) : (
+        <MoonIcon size="sm" className="text-accent-strong" />
+      )}
+      <span aria-hidden suppressHydrationWarning>
+        {isDark ? 'Light' : 'Dark'}
+      </span>
     </button>
   );
 }

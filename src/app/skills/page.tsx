@@ -39,10 +39,13 @@ export default function SkillsPage() {
                 level="h2"
                 eyebrow="Category"
                 title={group.title}
+                showSpecMark={false}
               />
               <div className="mt-6 flex flex-wrap gap-2">
                 {group.items.map((item) => (
-                  <Badge key={item}>{item}</Badge>
+                  <Badge key={item} variant="tag">
+                    {item}
+                  </Badge>
                 ))}
               </div>
             </Card>
