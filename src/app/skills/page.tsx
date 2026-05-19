@@ -8,6 +8,7 @@ import { PageHeader } from '@/components/ui/page-header';
 import { Section } from '@/components/ui/section';
 import { portfolioContent } from '@/config/portfolio';
 import { createMetadata } from '@/lib/seo';
+import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = createMetadata({
   title: 'Verification Skills',
@@ -32,9 +33,15 @@ export default function SkillsPage() {
       </Section>
 
       <Section aria-label="Skill groups" className="pt-0">
-        <Container className="grid gap-6">
-          {skills.groups.map((group) => (
-            <Card key={group.title} className="p-6">
+        <Container className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {skills.groups.map((group, index) => (
+            <Card
+              key={group.title}
+              className={cn(
+                'p-6',
+                index === 0 && 'md:col-span-2 lg:col-span-3',
+              )}
+            >
               <SectionHeading
                 level="h2"
                 eyebrow="Category"

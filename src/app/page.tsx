@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 
 import { DsiLogoMark } from '@/components/branding/dsi-logo-mark';
 import { SectionHeading } from '@/components/home/section-heading';
+import { DownloadIcon } from '@/components/icons/download-icon';
+import { GitHubIcon } from '@/components/icons/github-icon';
+import { LinkedInIcon } from '@/components/icons/linkedin-icon';
 import { MailIcon } from '@/components/icons/mail-icon';
 import { SpecMarkIcon } from '@/components/icons/spec-mark-icon';
 import { Badge } from '@/components/ui/badge';
@@ -10,6 +13,7 @@ import { Card } from '@/components/ui/card';
 import { Container } from '@/components/ui/container';
 import { Section } from '@/components/ui/section';
 import { homeContent } from '@/config/home';
+import { siteConfig } from '@/config/site';
 import { createMetadata } from '@/lib/seo';
 import { withBasePath } from '@/lib/utils';
 
@@ -44,6 +48,33 @@ export default function Home() {
                 <p className="text-muted mt-6 max-w-2xl text-lg leading-8">
                   {hero.description}
                 </p>
+                <div className="mt-6 flex items-center gap-5">
+                  <a
+                    href={siteConfig.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted hover:text-accent focus-visible:outline-accent transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+                    aria-label="GitHub Profile"
+                  >
+                    <GitHubIcon size="md" />
+                  </a>
+                  <a
+                    href={siteConfig.links.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted hover:text-accent focus-visible:outline-accent transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+                    aria-label="LinkedIn Profile"
+                  >
+                    <LinkedInIcon size="md" />
+                  </a>
+                  <a
+                    href={siteConfig.links.email}
+                    className="text-muted hover:text-accent focus-visible:outline-accent transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+                    aria-label="Email"
+                  >
+                    <MailIcon size="md" />
+                  </a>
+                </div>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   {hero.actions.map((action) => (
                     <ButtonLink
@@ -54,6 +85,14 @@ export default function Home() {
                       {action.label}
                     </ButtonLink>
                   ))}
+                  <a
+                    href={withBasePath('/resume.pdf')}
+                    download
+                    className="border-line bg-surface text-foreground hover:border-accent hover:text-accent-strong focus-visible:outline-accent inline-flex min-h-11 w-full items-center justify-center gap-2 border px-5 py-3 text-center text-sm font-semibold text-balance transition duration-200 ease-out hover:-translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 active:translate-y-0 sm:w-auto"
+                  >
+                    <DownloadIcon size="sm" />
+                    Download CV
+                  </a>
                 </div>
                 <div className="spec-readout border-line bg-background/70 mt-10 grid overflow-hidden border sm:max-w-2xl sm:grid-cols-3">
                   {hero.stats.map((stat) => (
@@ -76,7 +115,8 @@ export default function Home() {
 
           <aside
             aria-label="Walid Bin Ataur Rahman Akash profile photo"
-            className="relative z-0 mx-auto aspect-square w-full max-w-sm sm:max-w-md lg:mr-0 lg:-ml-4 lg:max-w-lg"
+            className="animate-fade-in relative z-0 mx-auto aspect-square w-full max-w-sm sm:max-w-md lg:mr-0 lg:-ml-4 lg:max-w-lg"
+            style={{ animationDelay: '200ms' }}
           >
             <div
               aria-hidden="true"

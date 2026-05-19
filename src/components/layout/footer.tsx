@@ -1,10 +1,11 @@
 import Link from 'next/link';
 
+import { DownloadIcon } from '@/components/icons/download-icon';
 import { GitHubIcon } from '@/components/icons/github-icon';
 import { LinkedInIcon } from '@/components/icons/linkedin-icon';
 import { MailIcon } from '@/components/icons/mail-icon';
 import { siteConfig } from '@/config/site';
-import { cn } from '@/lib/utils';
+import { cn, withBasePath } from '@/lib/utils';
 
 const socialLinks = [
   { href: siteConfig.links.github, label: 'GitHub', icon: GitHubIcon },
@@ -39,6 +40,16 @@ export function Footer() {
               </Link>
             );
           })}
+          <a
+            href={withBasePath('/resume.pdf')}
+            download
+            className={cn(
+              'text-muted hover:text-foreground focus-visible:outline-accent inline-flex min-h-10 items-center gap-2 px-1 py-2 transition duration-200 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4',
+            )}
+          >
+            <DownloadIcon size="sm" className="text-accent-strong" />
+            <span className="font-medium">Resume</span>
+          </a>
         </div>
       </div>
     </footer>
