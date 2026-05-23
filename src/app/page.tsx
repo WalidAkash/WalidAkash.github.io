@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 
-import { DsiLogoMark } from '@/components/branding/dsi-logo-mark';
 import { SectionHeading } from '@/components/home/section-heading';
 import { DownloadIcon } from '@/components/icons/download-icon';
 import { GitHubIcon } from '@/components/icons/github-icon';
@@ -18,9 +17,9 @@ import { createMetadata } from '@/lib/seo';
 import { withBasePath } from '@/lib/utils';
 
 export const metadata: Metadata = createMetadata({
-  title: 'Walid Bin Ataur Rahman Akash',
+  title: 'Sayeed Bin Ataur Rahman Aditta',
   description:
-    'Portfolio of Walid Akash, a Design Verification Engineer focused on ASIC, FPGA, SystemVerilog, UVM, assertions, and coverage-driven verification.',
+    'Portfolio of Sayeed Bin Ataur Rahman Aditta, an English Studies BA student focused on literature, digital humanities, and cross-cultural research.',
   path: '/',
 });
 
@@ -86,7 +85,7 @@ export default function Home() {
                     </ButtonLink>
                   ))}
                   <a
-                    href={withBasePath('/resume.pdf')}
+                    href={withBasePath('/sayeed_cv.pdf')}
                     download
                     className="border-line bg-surface text-foreground hover:border-accent hover:text-accent-strong focus-visible:outline-accent inline-flex min-h-11 w-full items-center justify-center gap-2 border px-5 py-3 text-center text-sm font-semibold text-balance transition duration-200 ease-out hover:-translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 active:translate-y-0 sm:w-auto"
                   >
@@ -114,7 +113,7 @@ export default function Home() {
           </div>
 
           <aside
-            aria-label="Walid Bin Ataur Rahman Akash profile photo"
+            aria-label="Sayeed Bin Ataur Rahman Aditta profile photo"
             className="animate-fade-in relative z-0 mx-auto aspect-square w-full max-w-sm sm:max-w-md lg:mr-0 lg:-ml-4 lg:max-w-lg"
             style={{ animationDelay: '200ms' }}
           >
@@ -229,7 +228,6 @@ export default function Home() {
           />
           <Card className="p-6">
             <div className="flex flex-wrap items-start gap-4">
-              <DsiLogoMark className="h-9 shrink-0 sm:h-10" />
               <div className="min-w-0 flex-1">
                 <p className="text-accent font-mono text-sm tracking-[0.18em] uppercase">
                   {experience.duration}
@@ -262,7 +260,7 @@ export default function Home() {
                 href={contact.email}
                 startIcon={<MailIcon size="sm" />}
               >
-                Email Walid
+                Email Sayeed
               </ButtonLink>
               <ButtonLink href="/contact" variant="secondary">
                 Contact page

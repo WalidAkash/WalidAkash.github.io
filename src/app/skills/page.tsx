@@ -11,9 +11,9 @@ import { createMetadata } from '@/lib/seo';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = createMetadata({
-  title: 'Verification Skills',
+  title: 'Research & Technical Skills',
   description:
-    'Technical skills of Walid Akash in SystemVerilog, UVM, SVA, RTL debug, verification tools, protocols, and FPGA platforms.',
+    'Research methodologies, domain knowledge, and technical skills of Sayeed Bin Ataur Rahman Aditta.',
   path: '/skills',
 });
 
@@ -26,7 +26,7 @@ export default function SkillsPage() {
         <Container>
           <PageHeader
             eyebrow="Skills"
-            title="Technical skill map"
+            title="Research & Technical Skills"
             description={skills.intro}
           />
         </Container>

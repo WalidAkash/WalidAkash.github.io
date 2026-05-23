@@ -27,9 +27,9 @@ You are building a production-ready personal portfolio website for a Design & Ve
 ## Primary Audience
 
 - Recruiters
-- ASIC/FPGA companies
-- Hardware verification teams
-- Engineering managers
+- Academic Programs
+- Graduate Committees
+- Research Collaborators
 
 ## Site Requirements
 
@@ -90,8 +90,8 @@ You are building a production-ready personal portfolio website for a Design & Ve
 
 ## Content Assets
 
-- **Profile Content:** `Walid_Akash_Profile.md` — The single source of truth for all site content including skills, about/summary, professional experience, projects, education, publications, and languages. Always derive page content from this file.
-- **Profile Photo:** `walidakash_image.JPG` — The main profile photo to use across the site (hero section, about page, Open Graph image, etc.).
+- **Profile Content:** `cv_sayeed.md` — The single source of truth for all site content including skills, about/summary, professional experience, projects, education, publications, and languages. Always derive page content from this file.
+- **Profile Photo:** `sayeed_profile_photo.PNG` — The main profile photo to use across the site (hero section, about page, Open Graph image, etc.).
 
 ## Before Finishing Any Task
 

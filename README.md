@@ -1,3 +1,3 @@
-# walid-akash-portfolio
+# sayeed-aditta-portfolio
 
-This repo consists of walid akash's portfolio
+This repo consists of Sayeed Aditta's portfolio

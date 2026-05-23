@@ -15,9 +15,9 @@ import { portfolioContent } from '@/config/portfolio';
 import { createMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = createMetadata({
-  title: 'Contact Walid Akash',
+  title: 'Contact Sayeed Aditta',
   description:
-    'Contact Walid Akash for design verification, ASIC, FPGA, processor verification, and hardware engineering opportunities.',
+    'Contact Sayeed Aditta for research opportunities, cross-cultural studies, and digital humanities collaborations.',
   path: '/contact',
 });
 
@@ -63,7 +63,7 @@ export default function ContactPage() {
                     size="sm"
                     className="text-accent-strong shrink-0"
                   />
-                  <span className="min-w-0">walid-bin-ataur-rahman-akash</span>
+                  <span className="min-w-0">sayeed-bin-ataur-rahman-aditta</span>
                   <ExternalLinkIcon
                     size="sm"
                     className="text-muted shrink-0 opacity-70"
@@ -80,7 +80,7 @@ export default function ContactPage() {
                     size="sm"
                     className="text-accent-strong shrink-0"
                   />
-                  <span className="min-w-0">github.com/WalidAkash</span>
+                  <span className="min-w-0">sites.google.com/view/sayeedbinataurrahmanaditta</span>
                   <ExternalLinkIcon
                     size="sm"
                     className="text-muted shrink-0 opacity-70"

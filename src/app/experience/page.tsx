@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 
-import { DsiLogoMark } from '@/components/branding/dsi-logo-mark';
 import { SectionHeading } from '@/components/home/section-heading';
 import { Card } from '@/components/ui/card';
 import { Container } from '@/components/ui/container';
@@ -10,9 +9,9 @@ import { portfolioContent } from '@/config/portfolio';
 import { createMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = createMetadata({
-  title: 'Verification Experience',
+  title: 'Academic & Volunteer Experience',
   description:
-    'Professional experience of Walid Akash across design verification, regression workflows, debug, and coverage-driven signoff.',
+    'Academic involvement, educational outreach, and volunteering experience of Sayeed Bin Ataur Rahman Aditta.',
   path: '/experience',
 });
 
@@ -25,7 +24,7 @@ export default function ExperiencePage() {
         <Container>
           <PageHeader
             eyebrow="Experience"
-            title="Professional experience"
+            title="Volunteering & Extracurriculars"
             description={experience.intro}
           />
         </Container>
@@ -38,7 +37,6 @@ export default function ExperiencePage() {
               <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
                 <div>
                   <div className="flex flex-wrap items-center gap-4">
-                    <DsiLogoMark className="h-9 sm:h-10" />
                     <div className="min-w-0">
                       <p className="text-accent font-mono text-sm tracking-[0.18em] uppercase">
                         {role.period}
@@ -78,8 +76,8 @@ export default function ExperiencePage() {
             id="experience-workflow-heading"
             level="h2"
             eyebrow="Workflow"
-            title="How verification work typically progresses"
-            description="A simple sequence that communicates process clearly to recruiters and engineering teams."
+            title="How literary research typically progresses"
+            description="A clear sequence demonstrating the methodology behind independent academic research."
           />
           <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {experience.workflow.map((step, index) => (

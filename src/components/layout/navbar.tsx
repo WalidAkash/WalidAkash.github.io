@@ -18,7 +18,7 @@ export function Navbar() {
   const rawPathname = usePathname();
   const pathname = normalizePath(rawPathname);
   const [isOpen, setIsOpen] = useState(false);
-  const resumeHref = withBasePath('/resume.pdf');
+  const resumeHref = withBasePath('/sayeed_cv.pdf');
 
   return (
     <header className="border-line bg-background/90 sticky top-0 z-50 border-b backdrop-blur-xl">
