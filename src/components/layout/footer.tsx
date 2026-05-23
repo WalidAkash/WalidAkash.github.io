@@ -41,7 +41,7 @@ export function Footer() {
             );
           })}
           <a
-            href={withBasePath('/sayeed_cv.pdf')}
+            href={withBasePath('/resume.pdf')}
             download
             className={cn(
               'text-muted hover:text-foreground focus-visible:outline-accent inline-flex min-h-10 items-center gap-2 px-1 py-2 transition duration-200 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4',

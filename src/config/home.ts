@@ -1,79 +1,79 @@
 export const homeContent = {
   hero: {
-    eyebrow: 'Hi, I am Sayeed',
-    title: 'Sayeed Bin Ataur Rahman Aditta',
-    role: 'English Studies BA Student & Researcher',
+    eyebrow: 'Hi, I am Walid',
+    title: 'Walid Bin Ataur Rahman Akash',
+    role: 'Design & Verification Engineer',
     description:
-      "A passionate English Studies student with a strong focus on children's literature, media/cultural studies, and comparative literature, supported by digital humanities methods and text-focused research.",
+      'A Design & Verification Engineer with over 3+ years of experience in functional verification of complex digital IPs and SoCs. Strong background in SystemVerilog, UVM, SVA, and coverage-driven verification methodologies.',
     image: {
-      src: '/sayeed_profile_photo.PNG',
-      alt: 'Sayeed Bin Ataur Rahman Aditta',
+      src: '/walid_akash_profile_photo.jpg',
+      alt: 'Walid Bin Ataur Rahman Akash',
     },
     actions: [
-      { href: '/projects', label: 'View publications', variant: 'primary' },
-      { href: '/contact', label: 'Contact Sayeed', variant: 'secondary' },
+      { href: '/projects', label: 'View projects', variant: 'primary' },
+      { href: '/contact', label: 'Contact Walid', variant: 'secondary' },
     ],
     stats: [
-      { label: 'CGPA', value: '3.97 / 4.00' },
-      { label: 'Focus', value: 'Comparative Lit' },
-      { label: 'Research', value: 'Cross-cultural' },
+      { label: 'Experiences', value: '3+ years' },
+      { label: 'Methodologies', value: 'UVM / SVA' },
+      { label: 'Focus', value: 'IP & SoC DV' },
     ],
   },
   about: {
     eyebrow: 'About',
-    title: 'Exploring borders, data governance, and narrative authority.',
+    title: 'Full-lifecycle verification for reliable digital systems.',
     description:
-      'My research investigates how data systems shape stories, identity, and access. I am focused on independent archival projects, textual analysis, and sharing my findings at academic conferences.',
+      'Experienced across spec review, verification planning, testbench architecture, constrained-random and directed testing, assertions, regression triage, waveform debug, and signoff support.',
     points: [
-      'Applies digital humanities methods to analyze the intersection of artificial intelligence and cultural narratives.',
-      'Investigates the sociopolitical implications of data quality and border discipline in modern society.',
-      'Presents comprehensive literary analyses connecting personal affect to broader structures at remote and global conferences.',
+      'Builds reusable verification components including agents, monitors, scoreboards, and sequences.',
+      'Drives functional and code coverage closure through structured plans and regression analysis.',
+      'Collaborates with RTL, architecture, and backend teams to improve design quality and release confidence.',
     ],
   },
   skills: {
     eyebrow: 'Skills',
-    title: 'Research & Technical toolkit',
+    title: 'Verification stack',
     groups: [
       {
-        label: 'Domain Knowledge',
-        items: ['Literary Analysis', 'Cross-cultural Research', 'Text Mining', 'Immigration Policy'],
+        label: 'Methodology',
+        items: ['UVM', 'SVA', 'CDV', 'Regression triage', 'RTL debug'],
       },
       {
-        label: 'Communication',
-        items: ['Bengali', 'English', 'Content Writing', 'Discourse'],
+        label: 'Languages',
+        items: ['SystemVerilog', 'Verilog', 'Python', 'C/C++', 'Bash'],
       },
       {
-        label: 'Technical',
-        items: ['Python', 'JavaScript', 'Java', 'BGP'],
+        label: 'Tools',
+        items: ['VCS', 'Questa', 'Verdi', 'Spyglass', 'Vivado'],
       },
     ],
   },
   projects: {
-    eyebrow: 'Publications & Presentations',
-    title: 'Selected research work',
+    eyebrow: 'Featured Projects',
+    title: 'Selected engineering work',
     items: [
       {
-        title: 'Formats of Belief: Documentary Form and Adolescent Credibility in Young Adult Fiction',
+        title: 'RISC-V Vector Processor for Edge Computing',
         description:
-          'BA thesis analyzing documentary forms in YA fiction. Supervised by Rezina Sultana, Canadian University of Bangladesh.',
-        tags: ['BA Thesis', 'YA Fiction', 'Literary Analysis'],
+          'Verified an RV64 scalar processor with RVV 1.0 vector co-processor support, custom instructions, protocol interfaces, and CI-integrated regression workflows.',
+        tags: ['RISC-V', 'RVV 1.0', 'UVM', 'AXI/AHB/APB', 'FPGA emulation'],
       },
     ],
   },
   experience: {
     eyebrow: 'Experience',
-    title: 'Academic engagement',
-    role: 'Undergraduate Researcher',
-    company: 'Canadian University of Bangladesh',
-    duration: 'Current',
+    title: 'Current role',
+    role: 'Design & Verification Engineer',
+    company: 'Dynamic Solution Innovators Ltd.',
+    duration: 'April 2023 - Present',
     summary:
-      'Actively engaging in academic research, conference presentations, and volunteer educational outreach while maintaining a high academic standing.',
+      'Develops verification environments, tests, assertions, coverage plans, debug flows, and FPGA emulation support for complex processor and SoC projects.',
   },
   contact: {
     eyebrow: 'Contact',
-    title: 'Open to research and higher studies opportunities.',
+    title: 'Open to verification-focused engineering conversations.',
     description:
-      'Best fit for: Graduate programs in Literature or Digital Humanities, research assistantships, and cross-cultural academic collaborations.',
-    email: 'mailto:sayeedaditta@gmail.com',
+      'Best fit: ASIC/FPGA verification teams, processor/IP verification groups, semiconductor startups, and engineering managers hiring for hands-on DV roles.',
+    email: 'mailto:walidakash070@gmail.com',
   },
 } as const;

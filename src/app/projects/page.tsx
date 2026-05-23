@@ -10,9 +10,9 @@ import { portfolioContent } from '@/config/portfolio';
 import { createMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = createMetadata({
-  title: 'Publications & Presentations',
+  title: 'Verification Projects',
   description:
-    'Research work and conference presentations by Sayeed Bin Ataur Rahman Aditta.',
+    'Project experience from Walid Akash covering RISC-V processor verification, protocol validation, UVM environments, and FPGA emulation support.',
   path: '/projects',
 });
 
@@ -24,8 +24,8 @@ export default function ProjectsPage() {
       <Section>
         <Container>
           <PageHeader
-            eyebrow="Publications & Presentations"
-            title="Research & Presentations"
+            eyebrow="Projects"
+            title="Verification project highlights"
             description={projects.intro}
           />
         </Container>
@@ -56,9 +56,9 @@ export default function ProjectsPage() {
                 <div>
                   <SectionHeading
                     level="h3"
-                    eyebrow="Details"
-                    title="Key discussions & findings"
-                    description="Overview of the presentation focus or research methodology."
+                    eyebrow="Scope"
+                    title="Key responsibilities"
+                    description="Project bullets are structured to be easy to replace with client-safe, metrics-backed portfolio copy later."
                     showSpecMark={false}
                   />
                   <div className="mt-6 grid gap-3">
