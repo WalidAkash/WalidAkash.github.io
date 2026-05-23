@@ -1,9 +1,11 @@
+const defaultSiteUrl = 'https://walid-akash.vercel.app';
+
 export const siteConfig = {
   name: 'Walid Akash Portfolio',
   author: 'Walid Bin Ataur Rahman Akash',
   description:
     'Personal portfolio for Walid Akash, a Design and Verification Engineer focused on ASIC, FPGA, SystemVerilog, UVM, and coverage-driven verification.',
-  url: 'https://WalidAkash.github.io',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? defaultSiteUrl,
   keywords: [
     'Design Verification Engineer',
     'ASIC verification',

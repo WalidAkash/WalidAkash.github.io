@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
 
+import { VercelAnalytics } from '@/components/analytics';
 import { Footer } from '@/components/layout/footer';
 import { Navbar } from '@/components/layout/navbar';
 import { createSiteMetadata } from '@/lib/seo';
@@ -82,6 +83,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           </main>
           <Footer />
         </div>
+        <VercelAnalytics />
       </body>
     </html>
   );
