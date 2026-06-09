@@ -6,7 +6,7 @@ export const homeContent = {
     description:
       'A Design & Verification Engineer with over 3+ years of experience in functional verification of complex digital IPs and SoCs. Strong background in SystemVerilog, UVM, SVA, and coverage-driven verification methodologies.',
     image: {
-      src: '/walid_akash_profile_photo.jpg',
+      src: '/walid_akash_profile_photo.png',
       alt: 'Walid Bin Ataur Rahman Akash',
     },
     actions: [

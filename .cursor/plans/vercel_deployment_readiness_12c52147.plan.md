@@ -18,7 +18,7 @@ todos:
     content: Update siteConfig.url if Vercel/custom domain becomes canonical
     status: completed
   - id: optional-hardening
-    content: "Optional: engines.node in package.json, simplify vercel.json, add @vercel/analytics"
+    content: 'Optional: engines.node in package.json, simplify vercel.json, add @vercel/analytics'
     status: completed
 isProject: false
 ---
@@ -27,17 +27,15 @@ isProject: false
 
 ## Codebase snapshot
 
-
 | Area             | Current state                                                                                                 |
 | ---------------- | ------------------------------------------------------------------------------------------------------------- |
 | Framework        | Next.js **16.2.6** App Router (`[package.json](package.json)`)                                                |
 | Export mode      | `output: 'export'`, `trailingSlash: true`, unoptimized images (`[next.config.ts](next.config.ts)`)            |
-| Runtime features | No `app/api/`**, no `middleware`, no `'use server'`, no dynamic `fetch` — **fully static**                    |
+| Runtime features | No `app/api/`**, no `middleware`, no `'use server'`, no dynamic `fetch` — **fully static\*\*                  |
 | Vercel config    | `[vercel.json](vercel.json)`: `buildCommand`, `outputDirectory: "out"`, `framework: "nextjs"`                 |
 | GitHub Pages CI  | `[.github/workflows/deploy.yml](.github/workflows/deploy.yml)` sets `NEXT_PUBLIC_BASE_PATH` for project Pages |
 | Project link     | **No** `.vercel/project.json` (not linked to a Vercel project yet)                                            |
 | Lockfile         | `package-lock.json` present — Vercel can run `npm ci`                                                         |
-
 
 ```mermaid
 flowchart LR
@@ -59,8 +57,6 @@ flowchart LR
   Env --> Export
 ```
 
-
-
 ---
 
 ## Missing npm dependencies: **none required**
@@ -74,14 +70,12 @@ Vercel does **not** require installing `@vercel/node`, `@vercel/static`, or simi
 
 ### Optional (not missing, but common add-ons)
 
-
 | Package                  | Purpose                                  | Needed?                                                                                                                |
 | ------------------------ | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | `vercel` (CLI)           | Local `/deploy`, `vercel link`, previews | **Tooling** — install globally (`npm i -g vercel`) or as `devDependency`; not required for Git-connected Vercel builds |
 | `@vercel/analytics`      | Web analytics                            | No                                                                                                                     |
 | `@vercel/speed-insights` | Core Web Vitals                          | No                                                                                                                     |
 | `@vercel/og`             | Dynamic OG images                        | No — site uses static JPG in `public/`                                                                                 |
-
 
 ---
 
@@ -99,13 +93,11 @@ These block or affect Vercel deployment but are **configuration / platform**, no
 
 Used in `[next.config.ts](next.config.ts)` and `[src/lib/utils.ts](src/lib/utils.ts)` for asset URLs, favicon, resume, OG image paths.
 
-
-| Host                                             | `NEXT_PUBLIC_BASE_PATH`           |
-| ------------------------------------------------ | --------------------------------- |
-| GitHub user site (`*.github.io`)                 | `""` (empty)                      |
-| GitHub project site (`/repo-name`)               | `/repo-name`                      |
-| Vercel (`*.vercel.app` or custom domain at root) | `**""` (must be unset or empty)** |
-
+| Host                                             | `NEXT_PUBLIC_BASE_PATH`             |
+| ------------------------------------------------ | ----------------------------------- |
+| GitHub user site (`*.github.io`)                 | `""` (empty)                        |
+| GitHub project site (`/repo-name`)               | `/repo-name`                        |
+| Vercel (`*.vercel.app` or custom domain at root) | `**""` (must be unset or empty)\*\* |
 
 **Risk:** Deploying to Vercel without clearing this var (if copied from Pages project-site config) breaks `/resume.pdf`, images, and favicon paths.
 
@@ -152,13 +144,11 @@ Or set Node version in Vercel project settings to match CI (24).
 
 ## Deploy path comparison
 
-
 | Method                     | Extra deps                      | Notes                                                                        |
 | -------------------------- | ------------------------------- | ---------------------------------------------------------------------------- |
 | **Vercel Git integration** | None                            | Connect GitHub repo; set `NEXT_PUBLIC_BASE_PATH=""`; build = `npm run build` |
 | **Vercel CLI** (`/deploy`) | `vercel` CLI globally or devDep | Requires `vercel link` + login                                               |
 | **Keep GitHub Pages**      | None                            | No conflict with npm; only env/URL differ per host                           |
-
 
 `[AGENTS.md](AGENTS.md)` mandates static export — compatible with Vercel static hosting; do **not** add API routes or SSR-only features without revisiting that constraint.
 
@@ -177,4 +167,4 @@ Or set Node version in Vercel project settings to match CI (24).
 
 ## Summary
 
-**No missing npm packages** block Vercel deployment for this repo. The portfolio is deployment-ready from a dependency standpoint. Gaps are **Vercel account/project link**, `**NEXT_PUBLIC_BASE_PATH` for root hosting**, **canonical URL in site config**, and optionally **Vercel CLI / MCP auth** for plugin workflows—not additional libraries in `package.json`.
+**No missing npm packages** block Vercel deployment for this repo. The portfolio is deployment-ready from a dependency standpoint. Gaps are **Vercel account/project link**, `**NEXT_PUBLIC_BASE_PATH` for root hosting**, **canonical URL in site config**, and optionally **Vercel CLI / MCP auth\*\* for plugin workflows—not additional libraries in `package.json`.

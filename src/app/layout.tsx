@@ -69,7 +69,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <link rel="apple-touch-icon" href={withBasePath('/favicon.svg')} />
         <ThemeScript />
       </head>
-      <body className={`${sans.variable} ${mono.variable} antialiased`} suppressHydrationWarning>
+      <body
+        className={`${sans.variable} ${mono.variable} antialiased`}
+        suppressHydrationWarning
+      >
         <a
           href="#main-content"
           className="bg-surface text-foreground focus-visible:outline-accent sr-only fixed top-4 left-4 z-[60] border px-4 py-2 focus:not-sr-only focus:outline focus:outline-2 focus:outline-offset-4"
