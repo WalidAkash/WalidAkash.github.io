@@ -40,9 +40,7 @@ function ThemeScript() {
     (function() {
       try {
         var stored = window.localStorage.getItem('${siteConfig.themeStorageKey}');
-        var theme = stored === 'light' || stored === 'dark'
-          ? stored
-          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        var theme = stored === 'light' || stored === 'dark' ? stored : 'light';
         document.documentElement.classList.toggle('dark', theme === 'dark');
         document.documentElement.dataset.theme = theme;
       } catch (_) {}

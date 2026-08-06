@@ -19,7 +19,7 @@ You are building a production-ready personal portfolio website for a Design & Ve
 - Professional
 - Modern
 - Minimal
-- Dark mode preferred
+- Light mode default, dark mode supported via toggle
 - Engineering aesthetic
 - Subtle animations only
 - Fast loading

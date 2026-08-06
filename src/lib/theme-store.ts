@@ -20,13 +20,10 @@ export function subscribeTheme(onStoreChange: () => void) {
     listeners.forEach((fn) => fn());
   }
 
-  const media = window.matchMedia('(prefers-color-scheme: light)');
-  media.addEventListener('change', handleChange);
   window.addEventListener('storage', handleChange);
 
   return () => {
     listeners.delete(onStoreChange);
-    media.removeEventListener('change', handleChange);
     window.removeEventListener('storage', handleChange);
   };
 }
@@ -53,9 +50,7 @@ export function readStoredTheme(): Theme {
     return storedTheme;
   }
 
-  return window.matchMedia('(prefers-color-scheme: light)').matches
-    ? 'light'
-    : 'dark';
+  return SSR_THEME;
 }
 
 export function applyTheme(theme: Theme) {
