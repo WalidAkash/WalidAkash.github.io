@@ -3,3 +3,7 @@ out
 node_modules
 package-lock.json
 next-env.d.ts
+
+# Source-of-truth reference documents — never auto-reformat, they're external inputs, not app source.
+Walid_Bin_Ataur_Rahman_Akash_profile.md
+Walid_Bin_Ataur_Rahman_Akash_research_profile.md

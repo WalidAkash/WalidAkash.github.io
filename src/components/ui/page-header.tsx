@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 type PageHeaderProps = {
   eyebrow: string;
   title: string;
-  description: string;
+  description?: string;
   showSpecMark?: boolean;
 };
 
@@ -28,9 +28,11 @@ export function PageHeader({
         <h1 className="text-foreground mt-5 text-4xl leading-tight font-semibold tracking-tight sm:text-5xl">
           {title}
         </h1>
-        <p className="text-muted mt-5 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8">
-          {description}
-        </p>
+        {description ? (
+          <p className="text-muted mt-5 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8">
+            {description}
+          </p>
+        ) : null}
       </div>
     </header>
   );
