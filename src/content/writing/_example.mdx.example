@@ -1,0 +1,19 @@
+<!--
+  This is a reference example, not published content. It is not a `.mdx`
+  file (note the `.mdx.example` extension), so `src/lib/content.ts` ignores
+  it. Copy it to `<slug>.mdx`, drop the `.example` suffix, and fill in real
+  content when a post is ready to write (Phase 4).
+
+  Required frontmatter shape (see `PostFrontmatter` in `src/lib/content.ts`):
+
+  ---
+  title: 'Post title'
+  slug: 'post-slug'
+  date: '2026-01-01'
+  summary: 'One or two sentences describing the post.'
+  tags: ['RISC-V', 'verification']
+  draft: true
+  ---
+
+  Body content here, written as MDX.
+-->

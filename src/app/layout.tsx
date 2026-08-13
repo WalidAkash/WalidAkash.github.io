@@ -5,8 +5,10 @@ import type { ReactNode } from 'react';
 import { VercelAnalytics } from '@/components/analytics';
 import { Footer } from '@/components/layout/footer';
 import { Navbar } from '@/components/layout/navbar';
+import { JsonLd } from '@/components/seo/json-ld';
 import { createSiteMetadata } from '@/lib/seo';
 import { siteConfig } from '@/config/site';
+import { buildPersonSchema } from '@/lib/structured-data';
 import { withBasePath } from '@/lib/utils';
 import './globals.css';
 
@@ -65,6 +67,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           type="image/svg+xml"
         />
         <link rel="apple-touch-icon" href={withBasePath('/favicon.svg')} />
+        <JsonLd data={buildPersonSchema()} />
         <ThemeScript />
       </head>
       <body

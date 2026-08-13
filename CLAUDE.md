@@ -27,6 +27,8 @@ Node >= 20 (CI uses 24).
 
 Next.js 16 App Router + React 19 + Tailwind v4, statically exported. Every page is a server component rendered at build time.
 
+The site serves two audiences on a shared identity: `/` forks into an industry track (`/work`, `/work/[slug]`, `/work/case-studies`, `/work/case-studies/[slug]`) and an academic track (`/research`, `/publications`, `/writing`, `/writing/[slug]`), with `/cv` and `/contact` shared by both. `/about`, `/skills`, `/projects`, `/experience` are the pre-rebuild routes, now static `noindex` redirect stubs (`src/components/seo/redirect-stub.tsx`) pointing at their new home.
+
 ### Static export is a hard constraint
 
 `next.config.ts` sets `output: 'export'`, `trailingSlash: true`, `images: { unoptimized: true }`. This means: no API routes, no runtime server code, no middleware, no ISR/SSR, no `next/image` optimization. Anything added must survive `npm run build` into plain files under `out/`.
@@ -35,19 +37,26 @@ Next.js 16 App Router + React 19 + Tailwind v4, statically exported. Every page 
 
 The site ships to two hosts with different path prefixes: Vercel serves from `/` (empty `NEXT_PUBLIC_BASE_PATH`), a GitHub Pages _project_ site serves from `/repo-name`. `next.config.ts` reads `NEXT_PUBLIC_BASE_PATH` into `basePath`.
 
-- **Assets in `public/`** (resume, favicon, profile photo, OG image) must be wrapped: `withBasePath('/resume.pdf')` from [src/lib/utils.ts](src/lib/utils.ts). See usages in [layout.tsx](src/app/layout.tsx), [navbar.tsx](src/components/layout/navbar.tsx), [footer.tsx](src/components/layout/footer.tsx), [seo.ts](src/lib/seo.ts).
+- **Assets in `public/`** (résumé PDF, favicon, profile photo, DSi logo, OG image) must be wrapped: `withBasePath('/resume.pdf')` from [src/lib/utils.ts](src/lib/utils.ts). See usages in [layout.tsx](src/app/layout.tsx), [cv.ts](src/config/cv.ts), [seo.ts](src/lib/seo.ts), [dsi-logo-mark.tsx](src/components/branding/dsi-logo-mark.tsx), [figure.tsx](src/components/content/figure.tsx).
 - **`next/link` hrefs must NOT be wrapped** — Next prefixes routed links itself. Double-prefixing breaks navigation.
-- The hero photo uses a raw `<img>` with an `eslint-disable` comment ([page.tsx:131](src/app/page.tsx:131)) on purpose, so the exported `src` keeps the base path. Don't "fix" it to `next/image`.
+- `DsiLogoMark` ([dsi-logo-mark.tsx](src/components/branding/dsi-logo-mark.tsx)) and `Figure` ([figure.tsx](src/components/content/figure.tsx)) use a raw `<img>` with an `eslint-disable` comment on purpose, so the exported `src` keeps the base path. Don't "fix" these to `next/image`. Home's hero renders the profile photo again (`src/config/home.ts`'s `identity.image`, wired in `src/app/page.tsx`) — restored after Walid asked to reverse the Phase 3 drop — as a circular framed `<img>` beside the identity block on desktop, stacked above it on mobile; it also still backs the OG/social-preview fallback in `seo.ts`. The source file is ~1.9MB and unoptimized (static export, no image-optimization tooling in this repo) — a known LCP risk flagged for Walid to supply a compressed/resized replacement.
 
-### Content lives in `src/config`, not in JSX
+### Content model is hybrid: typed config + MDX
 
-Pages read from typed `as const` config modules; edit content there, not inline in components.
+Structured content stays in typed `as const` config modules under `src/config/`; edit content there, not inline in components. Long-form content (case studies, standalone writing posts) is authored as MDX under `src/content/`, not in `src/config/`, so it can be written as prose instead of escaped strings in a TS array.
 
-- [src/config/site.ts](src/config/site.ts) — site name, canonical URL, keywords, social links, nav items, `themeStorageKey`
-- [src/config/home.ts](src/config/home.ts) — landing-page sections
-- [src/config/portfolio.ts](src/config/portfolio.ts) — about/projects/experience/skills/contact content
+- [src/config/site.ts](src/config/site.ts) — site identity (`siteConfig.person`: full/short name), canonical URL, keywords, social links, `navItems` (7: Home/Work/Research/Publications/Writing/CV/Contact), `themeStorageKey`, academic IDs (ORCID/Scholar/etc., emitted into JSON-LD only when present)
+- [src/config/home.ts](src/config/home.ts) — Home's identity line + the two fork cards, nothing else
+- [src/config/work.ts](src/config/work.ts) — `/work` positioning line, DSi experience block, project index (summary only), skill map (verbatim from the résumé profile, no tiering)
+- [src/config/projects.ts](src/config/projects.ts) — `/work/[slug]` full project detail (scope/architecture/problems/debug methodology per project)
+- [src/config/research.ts](src/config/research.ts) — `/research`: statement, bridge argument, research interests, research direction, "what I bring", technical foundation table
+- [src/config/publications.ts](src/config/publications.ts) — `/publications`: citation fields, BibTeX, academic identity field definitions
+- [src/config/cv.ts](src/config/cv.ts) — `/cv`: the résumé document record, plus a placeholder note for the not-yet-existing academic CV
+- [src/config/contact.ts](src/config/contact.ts) — `/contact`: intro, industry-fit / research-fit split, direct-contact details (email/LinkedIn/GitHub/location)
 
-`Walid_Akash_Profile.md` at the repo root is the source of truth for the underlying résumé content; derive config edits from it.
+MDX content lives in `src/content/case-studies/*.mdx` and `src/content/writing/*.mdx` (frontmatter + body), loaded at build time via `fs` in `src/lib/content.ts` (`getAllCaseStudies`/`getCaseStudy`/`getAllPosts`/`getPost`) and rendered through `src/lib/compile-mdx.tsx` with the component map in `src/mdx-components.tsx`. `src/mdx-components.tsx` renders MDX `h1` as an `<h2>` — every MDX body mounts under a page that already owns the page's single `<h1>` via `PageHeader`, so this keeps a stray `#` in future content from producing a second `<h1>`. `_example.mdx.example` files in each `src/content/` subdirectory are authoring templates, not real content (`src/lib/content.ts` only reads `.mdx`, so `.mdx.example` is invisible to the build).
+
+Two source profiles at the repo root back the config/MDX content — `Walid_Bin_Ataur_Rahman_Akash_profile.md` (industry résumé: experience, skills) and `Walid_Bin_Ataur_Rahman_Akash_research_profile.md` (research statement, richer project detail, publication). Derive config/content edits from these, not from memory of the live site.
 
 ### Theme system (three coupled pieces — keep in sync)
 
@@ -65,7 +74,7 @@ Colors/fonts are CSS custom properties defined on `:root` and `.dark` in [src/ap
 
 - Primitives in `src/components/ui/` (`Container`, `Section`, `Card`, `Badge`, `ButtonLink`, `PageHeader`) all follow one shape: `ComponentPropsWithoutRef<'element'>` + a `variant`/`size` string union + `cn(...)` to merge an incoming `className`. Follow that shape for new primitives.
 - Icons are single-path SVG components sharing `iconBaseProps()` from [icon-base.tsx](src/components/icons/icon-base.tsx) (`size: 'sm' | 'md' | 'lg'`, `aria-hidden`, `stroke="currentColor"`).
-- `'use client'` is used only where genuinely needed — currently `navbar`, `theme-toggle`, `analytics`. Keep everything else a server component.
+- `'use client'` is used only where genuinely needed — currently `navbar`, `theme-toggle`, `analytics`, and `copy-bibtex-button` (the BibTeX copy button on `/publications`). Keep everything else a server component.
 - `cn()` in `src/lib/utils.ts` is a plain filter/join, **not** `tailwind-merge` — later classes do not override earlier conflicting ones. Compose conditionally rather than relying on override order.
 
 ### Page pattern

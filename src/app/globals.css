@@ -162,3 +162,151 @@ button {
 .animate-fade-in {
   animation: fade-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+
+/* Long-form MDX typography. Scoped so it only affects rendered MDX bodies. */
+.prose-doc {
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.75;
+}
+
+.prose-doc :where(h1, h2, h3, h4) {
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.25;
+  scroll-margin-top: 6rem;
+}
+
+.prose-doc :where(h1) {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+  letter-spacing: -0.01em;
+}
+
+.prose-doc :where(h2) {
+  margin: 2.5rem 0 1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 2rem;
+  font-size: 1.5rem;
+}
+
+.prose-doc :where(h3) {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.prose-doc :where(h4) {
+  margin: 1.5rem 0 0.5rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.prose-doc :where(p) {
+  margin: 0 0 1.25rem;
+  line-height: 1.8;
+}
+
+.prose-doc :where(ul, ol) {
+  margin: 0 0 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.prose-doc :where(ul) {
+  list-style: disc;
+}
+
+.prose-doc :where(ol) {
+  list-style: decimal;
+}
+
+.prose-doc :where(li) {
+  margin: 0.35rem 0;
+  line-height: 1.75;
+}
+
+.prose-doc :where(li)::marker {
+  color: var(--muted);
+}
+
+.prose-doc :where(a) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+.prose-doc :where(a):hover {
+  color: var(--accent-strong);
+  text-decoration-color: currentColor;
+}
+
+.prose-doc :where(blockquote) {
+  margin: 1.5rem 0;
+  border-left: 3px solid var(--accent);
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.prose-doc :where(strong) {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.prose-doc :where(em) {
+  font-style: italic;
+}
+
+.prose-doc :where(code) {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface);
+  padding: 0.15em 0.4em;
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+.prose-doc :where(pre) {
+  margin: 0 0 1.5rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  padding: 1rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.prose-doc :where(pre code) {
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+.prose-doc :where(hr) {
+  margin: 2.5rem 0;
+  border: none;
+  border-top: 1px solid var(--line);
+}
+
+.prose-doc :where(table) {
+  width: 100%;
+  margin: 0 0 1.5rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.prose-doc :where(th, td) {
+  border: 1px solid var(--line);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.prose-doc :where(thead th) {
+  background: var(--surface-strong);
+  font-weight: 600;
+}

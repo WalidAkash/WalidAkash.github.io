@@ -1,43 +1,20 @@
-import type { SVGAttributes } from 'react';
+import type { ComponentPropsWithoutRef } from 'react';
 
-import { cn } from '@/lib/utils';
+import { cn, withBasePath } from '@/lib/utils';
 
-type DsiLogoMarkProps = SVGAttributes<SVGSVGElement>;
+type DsiLogoMarkProps = Omit<ComponentPropsWithoutRef<'img'>, 'src' | 'alt'>;
 
-/** Monospace framed mark; replace paths with an official employer vector when permitted. */
+/** Dynamic Solution Innovators Ltd. wordmark, from the employer-supplied vector. */
 export function DsiLogoMark({ className, ...props }: DsiLogoMarkProps) {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 160 40"
-      role="img"
-      aria-label="Dynamic Solution Innovators Ltd."
-      className={cn('text-foreground h-8 w-auto shrink-0', className)}
+    // Using a plain image here keeps the exported asset path correct on
+    // GitHub Pages, same as the hero photo in the old page.tsx.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={withBasePath('/dsi-logo-main.jpg')}
+      alt="Dynamic Solution Innovators Ltd."
+      className={cn('h-8 w-auto shrink-0', className)}
       {...props}
-    >
-      <rect
-        x="0.5"
-        y="0.5"
-        width="159"
-        height="39"
-        fill="none"
-        stroke="currentColor"
-        strokeOpacity={0.45}
-      />
-      <text
-        x="80"
-        y="26"
-        textAnchor="middle"
-        fill="currentColor"
-        style={{
-          fontFamily: 'var(--font-mono, ui-monospace, monospace)',
-          fontSize: '13px',
-          fontWeight: 600,
-          letterSpacing: '0.24em',
-        }}
-      >
-        DSI
-      </text>
-    </svg>
+    />
   );
 }

@@ -1,0 +1,40 @@
+<!--
+  This is a reference example, not published content. It is not a `.mdx`
+  file (note the `.mdx.example` extension), so `src/lib/content.ts` ignores
+  it. Copy it to `<slug>.mdx`, drop the `.example` suffix, and fill in real
+  content when a case study is ready to write (Phase 4).
+
+  Required frontmatter shape (see `CaseStudyFrontmatter` in
+  `src/lib/content.ts`):
+
+  ---
+  title: 'Clock-domain crossing masked by a tool-inserted SmartConnect'
+  slug: 'cdc-smartconnect-clock-converter'
+  summary: 'A one-sentence, client-identity-free summary of the failure and the fix.'
+  date: '2026-01-01'
+  tags: ['CDC', 'AXI', 'FPGA emulation']
+  failureClass: 'clock-domain-crossing'
+  surfaces: ['work', 'writing']
+  draft: true
+  ---
+
+  ## Symptom
+
+  ...
+
+  ## First hypothesis and why it was wrong
+
+  ...
+
+  ## Evidence
+
+  ...
+
+  ## Root cause
+
+  ...
+
+  ## Fix
+
+  ...
+-->
