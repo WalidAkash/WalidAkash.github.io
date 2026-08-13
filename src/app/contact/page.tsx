@@ -11,18 +11,23 @@ import { Card } from '@/components/ui/card';
 import { Container } from '@/components/ui/container';
 import { PageHeader } from '@/components/ui/page-header';
 import { Section } from '@/components/ui/section';
-import { portfolioContent } from '@/config/portfolio';
+import { contactContent } from '@/config/contact';
 import { createMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = createMetadata({
-  title: 'Contact Walid Akash',
+  title: 'Contact Walid Bin Ataur Rahman Akash',
   description:
-    'Contact Walid Akash for design verification, ASIC, FPGA, processor verification, and hardware engineering opportunities.',
+    'Contact Walid Bin Ataur Rahman Akash for design verification opportunities, or for research collaboration and PhD supervision inquiries.',
   path: '/contact',
 });
 
 export default function ContactPage() {
-  const { contact, person } = portfolioContent;
+  const {
+    intro,
+    industryFit,
+    researchFit,
+    directContact: person,
+  } = contactContent;
 
   return (
     <>
@@ -30,8 +35,8 @@ export default function ContactPage() {
         <Container>
           <PageHeader
             eyebrow="Contact"
-            title={contact.title}
-            description={contact.description}
+            title="Get in touch"
+            description={intro}
           />
         </Container>
       </Section>
@@ -94,24 +99,46 @@ export default function ContactPage() {
             </div>
           </Card>
 
-          <Card className="p-6 sm:p-8">
-            <SectionHeading
-              level="h2"
-              eyebrow="Opportunity Fit"
-              title="Good matches for outreach"
-              description="The page is intentionally specific so recruiters and technical teams can quickly tell where the fit is strongest."
-            />
-            <div className="mt-6 grid gap-3">
-              {contact.availability.map((item) => (
-                <div
-                  key={item}
-                  className="border-line bg-background/60 border p-4"
-                >
-                  <p className="text-muted leading-7">{item}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-6 flex flex-col gap-3 xl:flex-row">
+          <div className="grid gap-6">
+            <Card className="p-6 sm:p-8">
+              <SectionHeading
+                level="h2"
+                eyebrow="Industry"
+                title={industryFit.title}
+                description={industryFit.description}
+              />
+              <div className="mt-6 grid gap-3">
+                {industryFit.items.map((item) => (
+                  <div
+                    key={item}
+                    className="border-line bg-background/60 border p-4"
+                  >
+                    <p className="text-muted leading-7">{item}</p>
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            <Card className="p-6 sm:p-8">
+              <SectionHeading
+                level="h2"
+                eyebrow="Academic"
+                title={researchFit.title}
+                description={researchFit.description}
+              />
+              <div className="mt-6 grid gap-3">
+                {researchFit.items.map((item) => (
+                  <div
+                    key={item}
+                    className="border-line bg-background/60 border p-4"
+                  >
+                    <p className="text-muted leading-7">{item}</p>
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            <div className="flex flex-col gap-3 xl:flex-row">
               <ButtonLink
                 href={`mailto:${person.email}`}
                 startIcon={<MailIcon size="sm" />}
@@ -135,7 +162,7 @@ export default function ContactPage() {
                 View GitHub
               </ButtonLink>
             </div>
-          </Card>
+          </div>
         </Container>
       </Section>
     </>

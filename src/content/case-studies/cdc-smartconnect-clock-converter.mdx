@@ -1,0 +1,49 @@
+---
+title: 'CDC Metastability at a SmartConnect Boundary: Diagnosing Tool-Inserted Infrastructure'
+slug: 'cdc-smartconnect-clock-converter'
+summary: 'A CDC metastability failure between a 250 MHz custom-logic domain and a ~15.6 MHz shell DDR interface, traced to auto-inserted SmartConnect infrastructure and resolved with an explicit AXI Clock Converter — symptom, root cause, and fix.'
+date: '2026-07-15'
+tags: ['CDC', 'AXI', 'FPGA emulation', 'AWS F2', 'clock domain crossing']
+failureClass: 'clock-domain-crossing'
+surfaces: ['work', 'writing']
+draft: false
+---
+
+## Symptom
+
+This was a clock-domain-crossing (CDC) metastability issue between the 250 MHz
+custom-logic domain and the ~15.6 MHz shell DDR interface, on an AWS
+F2-class cloud-FPGA platform. The custom-logic design integrates a RISC-V
+tile subsystem, DDR, UART, and an AXI interconnect fabric on top of the
+vendor shell, and the boundary between the custom-logic clock and the
+shell's DDR-facing clock is exactly the kind of widely-separated-ratio
+crossing that has to be bridged deliberately rather than left to whatever
+the toolchain inserts by default.
+
+## Root cause
+
+The AWS F2 shell had automatically inserted SmartConnect at the boundary
+crossing the 250 MHz custom-logic domain and the ~15.6 MHz shell DDR
+interface — a representative case of implicit tool-inserted infrastructure
+violating designer assumptions. SmartConnect is convenient interconnect
+plumbing, but it is not, by itself, a CDC-safe bridge for a crossing at this
+kind of clock-ratio and context; treating it as one is exactly the
+assumption that broke.
+
+<Callout kind="thesis">
+  Implicit infrastructure inserted by the toolchain is unverified design intent.
+  Anything the build system adds automatically at a clock or power boundary — an
+  interconnect, a register slice, a clock buffer — carries no guarantee that it
+  satisfies the crossing's actual timing or metastability requirements unless a
+  designer explicitly reviewed it against those requirements. Treating
+  auto-inserted infrastructure as pre-verified is the failure mode; treating it
+  as an unreviewed design decision, subject to the same scrutiny as hand-written
+  RTL, is the fix.
+</Callout>
+
+## Fix
+
+The fix was to replace SmartConnect with an explicit AXI Clock Converter at
+the boundary — a component whose job is specifically to bridge an AXI
+interface safely across a clock-domain crossing, chosen deliberately instead
+of accepted as a default.

@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
 import { withBasePath } from '@/lib/utils';
 
-const defaultSocialImage = '/walid-akash-profile.jpg';
+const defaultSocialImage = '/walid_akash_profile_photo.png';
 
 type SeoOptions = {
   title?: string;

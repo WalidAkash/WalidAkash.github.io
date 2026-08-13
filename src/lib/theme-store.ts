@@ -3,26 +3,36 @@ import { siteConfig } from '@/config/site';
 export type Theme = 'light' | 'dark';
 
 /** Must match layout ThemeScript when storage is empty. */
-export const SSR_THEME: Theme = 'dark';
+export const SSR_THEME: Theme = 'light';
 
 const listeners = new Set<() => void>();
 
 export function subscribeTheme(onStoreChange: () => void) {
-  listeners.add(onStoreChange);
-
   if (typeof window === 'undefined') {
-    return () => listeners.delete(onStoreChange);
+    return () => {};
   }
 
-  const media = window.matchMedia('(prefers-color-scheme: light)');
-  media.addEventListener('change', onStoreChange);
-  window.addEventListener('storage', onStoreChange);
+  listeners.add(onStoreChange);
+
+  function handleChange() {
+    const theme = readStoredTheme();
+    applyThemeSilent(theme);
+    listeners.forEach((fn) => fn());
+  }
+
+  window.addEventListener('storage', handleChange);
 
   return () => {
     listeners.delete(onStoreChange);
-    media.removeEventListener('change', onStoreChange);
-    window.removeEventListener('storage', onStoreChange);
+    window.removeEventListener('storage', handleChange);
   };
+}
+
+/** Like applyTheme but does NOT notify listeners (avoids loops). */
+function applyThemeSilent(theme: Theme) {
+  document.documentElement.classList.toggle('dark', theme === 'dark');
+  document.documentElement.dataset.theme = theme;
+  window.localStorage.setItem(siteConfig.themeStorageKey, theme);
 }
 
 export function notifyThemeListeners() {
@@ -40,9 +50,7 @@ export function readStoredTheme(): Theme {
     return storedTheme;
   }
 
-  return window.matchMedia('(prefers-color-scheme: light)').matches
-    ? 'light'
-    : 'dark';
+  return SSR_THEME;
 }
 
 export function applyTheme(theme: Theme) {

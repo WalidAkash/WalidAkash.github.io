@@ -17,3 +17,16 @@ export function withBasePath(path: string): string {
 
   return `${basePath}${path.startsWith('/') ? path : `/${path}`}`;
 }
+
+/** Formats an ISO `YYYY-MM-DD` frontmatter date as e.g. "July 15, 2026". Pure
+ * and build-time only — no client Date usage, so no hydration risk. */
+export function formatIsoDate(iso: string): string {
+  const date = new Date(`${iso}T00:00:00Z`);
+
+  return new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+}

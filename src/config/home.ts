@@ -1,79 +1,41 @@
+import { siteConfig } from '@/config/site';
+import { formatYearsPlus } from '@/lib/tenure';
+
+/**
+ * Home is identity + fork only (Phase 3 IA). No about/skills/projects/
+ * experience/contact sections here anymore — each now lives on exactly one
+ * destination page (`/work`, `/research`, `/cv`, `/contact`).
+ */
 export const homeContent = {
-  hero: {
-    eyebrow: 'Hi, I am Walid',
-    title: 'Walid Bin Ataur Rahman Akash',
-    role: 'Design & Verification Engineer',
-    description:
-      'A Design & Verification Engineer with over 3+ years of experience in functional verification of complex digital IPs and SoCs. Strong background in SystemVerilog, UVM, SVA, and coverage-driven verification methodologies.',
+  identity: {
+    fullName: siteConfig.person.fullName,
+    shortName: siteConfig.person.shortName,
+    roleLine:
+      'Design & Verification Engineer · RISC-V vector microarchitecture · UVM Verification · FPGA Emulation & Prototyping · Researcher',
+    // Profile summary paragraph, quoted verbatim from
+    // Walid_Bin_Ataur_Rahman_Akash_profile.md §Summary (first paragraph),
+    // with the tenure figure interpolated via formatYearsPlus() rather than
+    // hardcoded, so it never goes stale.
+    credential: `A Design & Verification Engineer with over ${formatYearsPlus()} of industry experience in RTL Design & functional verification of SoCs and IPs. Strong background in RTL Design, SystemVerilog, UVM, SVA, coverage-driven verification methodologies, FPGA prototyping and emulation. Experienced in building reusable verification environments, developing test plans, writing constrained-random and directed tests, creating assertions, and performing debug at RTL and waveform level.`,
+    // Restored to the hero per explicit request (previously dropped in the
+    // Phase 3 identity+fork rewrite). Actual file is 1086x1448px.
     image: {
-      src: '/walid_akash_profile_photo.jpg',
+      src: '/walid_akash_profile_photo.png',
       alt: 'Walid Bin Ataur Rahman Akash',
     },
-    actions: [
-      { href: '/projects', label: 'View projects', variant: 'primary' },
-      { href: '/contact', label: 'Contact Walid', variant: 'secondary' },
-    ],
-    stats: [
-      { label: 'Experiences', value: '3+ years' },
-      { label: 'Methodologies', value: 'UVM / SVA' },
-      { label: 'Focus', value: 'IP & SoC DV' },
-    ],
   },
-  about: {
-    eyebrow: 'About',
-    title: 'Full-lifecycle verification for reliable digital systems.',
-    description:
-      'Experienced across spec review, verification planning, testbench architecture, constrained-random and directed testing, assertions, regression triage, waveform debug, and signoff support.',
-    points: [
-      'Builds reusable verification components including agents, monitors, scoreboards, and sequences.',
-      'Drives functional and code coverage closure through structured plans and regression analysis.',
-      'Collaborates with RTL, architecture, and backend teams to improve design quality and release confidence.',
-    ],
-  },
-  skills: {
-    eyebrow: 'Skills',
-    title: 'Verification stack',
-    groups: [
-      {
-        label: 'Methodology',
-        items: ['UVM', 'SVA', 'CDV', 'Regression triage', 'RTL debug'],
-      },
-      {
-        label: 'Languages',
-        items: ['SystemVerilog', 'Verilog', 'Python', 'C/C++', 'Bash'],
-      },
-      {
-        label: 'Tools',
-        items: ['VCS', 'Questa', 'Verdi', 'Spyglass', 'Vivado'],
-      },
-    ],
-  },
-  projects: {
-    eyebrow: 'Featured Projects',
-    title: 'Selected engineering work',
-    items: [
-      {
-        title: 'RISC-V Vector Processor for Edge Computing',
-        description:
-          'Verified an RV64 scalar processor with RVV 1.0 vector co-processor support, custom instructions, protocol interfaces, and CI-integrated regression workflows.',
-        tags: ['RISC-V', 'RVV 1.0', 'UVM', 'AXI/AHB/APB', 'FPGA emulation'],
-      },
-    ],
-  },
-  experience: {
-    eyebrow: 'Experience',
-    title: 'Current role',
-    role: 'Design & Verification Engineer',
-    company: 'Dynamic Solution Innovators Ltd.',
-    duration: 'April 2023 - Present',
-    summary:
-      'Develops verification environments, tests, assertions, coverage plans, debug flows, and FPGA emulation support for complex processor and SoC projects.',
-  },
-  contact: {
-    eyebrow: 'Contact',
-    title: 'Open to verification-focused engineering conversations.',
-    description:
-      'Best fit: ASIC/FPGA verification teams, processor/IP verification groups, semiconductor startups, and engineering managers hiring for hands-on DV roles.',
-    email: 'mailto:walidakash070@gmail.com',
+  fork: {
+    industry: {
+      label: 'Design & Verification Work',
+      href: '/work',
+      description:
+        'UVM verification environments, RISC-V processor and SoC development project experience, and FPGA prototyping and emulation work for ASIC/FPGA design teams.',
+    },
+    research: {
+      label: 'Research',
+      href: '/research',
+      description:
+        'Research interests in RISC-V microarchitecture, hardware security, and integration-level verification methodology, grounded in production DV experience.',
+    },
   },
 } as const;

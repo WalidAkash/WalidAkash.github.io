@@ -19,17 +19,19 @@ You are building a production-ready personal portfolio website for a Design & Ve
 - Professional
 - Modern
 - Minimal
-- Dark mode preferred
+- Light mode default, dark mode supported via toggle
 - Engineering aesthetic
 - Subtle animations only
 - Fast loading
 
 ## Primary Audience
 
-- Recruiters
-- ASIC/FPGA companies
-- Hardware verification teams
-- Engineering managers
+Dual audience, split by route (see "Pages" below):
+
+- **Industry** — recruiters, ASIC/FPGA companies, hardware verification teams, engineering managers. Served primarily by `/work` and `/cv`.
+- **Academic** — PhD admissions committees and faculty evaluating research fit. Served primarily by `/research`, `/publications`, and `/writing`.
+
+Both audiences converge on `/` (identity + a fork into one of the two tracks) and `/contact` (fit statement split the same way).
 
 ## Site Requirements
 
@@ -45,19 +47,25 @@ You are building a production-ready personal portfolio website for a Design & Ve
 
 ## Pages
 
-- Home
-- About
-- Projects
-- Experience
-- Skills
-- Contact
+- `/` — Home: identity line + fork into Work / Research
+- `/work` — industry positioning, experience, project index, case-studies index, skill map
+- `/work/[slug]` — project detail (three: `riscv-vector-processor`, `fpga-prototyping-riscv-soc`, `cloud-fpga-emulation-aws-f2`)
+- `/work/case-studies` — case-studies index
+- `/work/case-studies/[slug]` — case-study detail (MDX)
+- `/research` — research statement, bridge argument, research interests, research direction, technical foundation
+- `/publications` — citation, BibTeX, academic identity links
+- `/writing` — writing index (merges standalone posts with case studies flagged `surfaces: ['writing']`)
+- `/writing/[slug]` — standalone post detail (MDX; zero posts published as of this writing)
+- `/cv` — résumé + academic CV, distinguished
+- `/contact` — merged contact, fit split into DV roles vs. research collaboration/PhD supervision
+- `/about`, `/skills`, `/projects`, `/experience` — legacy routes, now static `noindex` redirect stubs (meta-refresh + canonical) pointing at `/work`
 
 ## Global Features
 
 - Sticky navbar
 - Footer
 - Dark/light mode toggle
-- Resume download button
+- `CV` link (navbar + footer) to `/cv`, which hosts the résumé download
 - Social links
 - SEO metadata
 - Favicon
@@ -90,8 +98,12 @@ You are building a production-ready personal portfolio website for a Design & Ve
 
 ## Content Assets
 
-- **Profile Content:** `Walid_Akash_Profile.md` — The single source of truth for all site content including skills, about/summary, professional experience, projects, education, publications, and languages. Always derive page content from this file.
-- **Profile Photo:** `walidakash_image.JPG` — The main profile photo to use across the site (hero section, about page, Open Graph image, etc.).
+Two source profiles, split by audience — do not treat either as the single source of truth on its own:
+
+- **`Walid_Bin_Ataur_Rahman_Akash_profile.md`** — the industry résumé profile: experience, project responsibilities, and the verbatim Technical Skills list. Primary source for `/work`, `/work/[slug]`, and `/cv`'s résumé.
+- **`Walid_Bin_Ataur_Rahman_Akash_research_profile.md`** — the academic/research profile: research statement, richer project architecture detail (including the only source section written at case-study depth, §4.3 AWS F2), research interests and direction, and the publication record. Primary source for `/research`, `/publications`, `/work/[slug]` project-detail depth, and case-study content.
+- **Profile Photo:** `public/walid_akash_profile_photo.png` — no longer rendered on any page (Home dropped the photo in the identity+fork redesign); it survives only as the fallback Open Graph/social-preview image in `src/lib/seo.ts`.
+- **Résumé PDF:** `public/Walid_Bin_Ataur_Rahman_Akash_Resume.pdf`, served from `/cv`.
 
 ## Before Finishing Any Task
 

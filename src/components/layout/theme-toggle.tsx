@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from 'react';
 
 import { MoonIcon } from '@/components/icons/moon-icon';
 import { SunIcon } from '@/components/icons/sun-icon';
@@ -18,11 +18,6 @@ export function ThemeToggle() {
     getThemeSnapshot,
     getServerThemeSnapshot,
   );
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
 
   const isDark = theme === 'dark';
   const nextLabel = isDark ? 'Switch to light mode' : 'Switch to dark mode';

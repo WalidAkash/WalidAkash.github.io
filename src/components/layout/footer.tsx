@@ -5,7 +5,7 @@ import { GitHubIcon } from '@/components/icons/github-icon';
 import { LinkedInIcon } from '@/components/icons/linkedin-icon';
 import { MailIcon } from '@/components/icons/mail-icon';
 import { siteConfig } from '@/config/site';
-import { cn, withBasePath } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 
 const socialLinks = [
   { href: siteConfig.links.github, label: 'GitHub', icon: GitHubIcon },
@@ -21,8 +21,7 @@ export function Footer() {
           className="font-mono text-xs tracking-wide uppercase opacity-90"
           suppressHydrationWarning
         >
-          (c) {new Date().getFullYear()} {siteConfig.author}. Built for static
-          deployment.
+          (c) {new Date().getFullYear()} {siteConfig.author}.
         </p>
         <div className="flex flex-wrap gap-x-6 gap-y-3">
           {socialLinks.map((link) => {
@@ -40,16 +39,15 @@ export function Footer() {
               </Link>
             );
           })}
-          <a
-            href={withBasePath('/resume.pdf')}
-            download
+          <Link
+            href="/cv"
             className={cn(
               'text-muted hover:text-foreground focus-visible:outline-accent inline-flex min-h-10 items-center gap-2 px-1 py-2 transition duration-200 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4',
             )}
           >
             <DownloadIcon size="sm" className="text-accent-strong" />
-            <span className="font-medium">Resume</span>
-          </a>
+            <span className="font-medium">Résumé & CV</span>
+          </Link>
         </div>
       </div>
     </footer>
