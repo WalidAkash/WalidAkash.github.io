@@ -11,7 +11,8 @@ export const contactContent = {
   intro:
     'One inbox, two audiences: design verification opportunities, and research or PhD-supervision inquiries.',
   directContact: {
-    email: 'walidakash070@gmail.com',
+    email: 'walid.bin.ataur@gmail.com',
+    phone: '+8801912910279',
     linkedin: 'https://www.linkedin.com/in/walid-bin-ataur-rahman-akash',
     github: 'https://github.com/WalidAkash',
     location: 'Dhaka, Bangladesh',

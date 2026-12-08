@@ -18,7 +18,7 @@ export const siteConfig = {
   links: {
     github: 'https://github.com/WalidAkash',
     linkedin: 'https://www.linkedin.com/in/walid-bin-ataur-rahman-akash',
-    email: 'mailto:walidakash070@gmail.com',
+    email: 'mailto:walid.bin.ataur@gmail.com',
   },
   themeStorageKey: 'walid-akash-theme',
   person: {

@@ -8,6 +8,7 @@ import { Card } from '@/components/ui/card';
 import { Container } from '@/components/ui/container';
 import { PageHeader } from '@/components/ui/page-header';
 import { Section } from '@/components/ui/section';
+import { projectsContent } from '@/config/projects';
 import { workContent } from '@/config/work';
 import { getAllCaseStudies } from '@/lib/content';
 import { createMetadata } from '@/lib/seo';
@@ -16,12 +17,12 @@ import { formatIsoDate } from '@/lib/utils';
 export const metadata: Metadata = createMetadata({
   title: 'Work',
   description:
-    'Design & verification work on RISC-V processors, SoC verification, and FPGA prototyping and emulation, including cloud-FPGA infrastructure on AWS F2.',
+    'Design & verification work on a RISC-V vector SoC, AXI4 and PCIe Gen4 subsystem verification, UVM verification IP, and FPGA prototyping and emulation.',
   path: '/work',
 });
 
 export default function WorkPage() {
-  const { positioning, experience, projects, caseStudiesIntro, skillGroups } =
+  const { positioning, experience, caseStudiesIntro, skillGroups } =
     workContent;
   // getAllCaseStudies() already excludes draft: true entries, so the two
   // frontmatter-only stubs never appear here.
@@ -93,8 +94,8 @@ export default function WorkPage() {
             eyebrow="Projects"
             title="Project experience"
           />
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {projects.map((project) => (
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {projectsContent.map((project) => (
               <Card
                 key={project.slug}
                 as="article"
