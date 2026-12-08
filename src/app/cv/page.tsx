@@ -12,7 +12,7 @@ import { createMetadata } from '@/lib/seo';
 export const metadata: Metadata = createMetadata({
   title: 'CV',
   description:
-    'Download the résumé and academic CV for Walid Bin Ataur Rahman Akash — the résumé for design verification and hardware engineering roles, the academic CV for research and admissions readers.',
+    'Download the résumé (for recruiters) or the academic CV (for faculty and admissions committees) of Walid Bin Ataur Rahman Akash.',
   path: '/cv',
 });
 
@@ -26,7 +26,7 @@ export default function CvPage() {
           <PageHeader
             eyebrow="CV"
             title="Résumé & CV"
-            description="Two distinct documents for two audiences — the résumé is industry-facing, the academic CV is for research and admissions readers."
+            description="Recruiters and hiring teams: download the résumé. Faculty and admissions committees: download the academic CV."
           />
         </Container>
       </Section>
@@ -37,8 +37,7 @@ export default function CvPage() {
             <p className="text-accent font-mono text-sm tracking-[0.18em] uppercase">
               {resume.label}
             </p>
-            <p className="text-muted mt-4 leading-7">{resume.description}</p>
-            <p className="text-muted mt-2 font-mono text-xs break-all">
+            <p className="text-muted mt-4 font-mono text-xs break-all">
               {resume.fileLabel}
             </p>
             <ButtonLink
@@ -46,7 +45,7 @@ export default function CvPage() {
               startIcon={<DownloadIcon size="sm" />}
               className="mt-6"
             >
-              Download résumé
+              {resume.action}
             </ButtonLink>
           </Card>
 
@@ -54,10 +53,7 @@ export default function CvPage() {
             <p className="text-accent font-mono text-sm tracking-[0.18em] uppercase">
               {academicCv.label}
             </p>
-            <p className="text-muted mt-4 leading-7">
-              {academicCv.description}
-            </p>
-            <p className="text-muted mt-2 font-mono text-xs break-all">
+            <p className="text-muted mt-4 font-mono text-xs break-all">
               {academicCv.fileLabel}
             </p>
             <ButtonLink
@@ -65,7 +61,7 @@ export default function CvPage() {
               startIcon={<DownloadIcon size="sm" />}
               className="mt-6"
             >
-              Download academic CV
+              {academicCv.action}
             </ButtonLink>
           </Card>
         </Container>

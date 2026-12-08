@@ -76,9 +76,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageParams) {
             title={project.title}
             description={project.summary}
           />
-          <div className="mt-6">
-            <Badge variant="tag">{project.client}</Badge>
-          </div>
+          {project.client ? (
+            <div className="mt-6">
+              <Badge variant="tag">{project.client}</Badge>
+            </div>
+          ) : null}
           <p className="mt-6">
             <Link
               href="/work"

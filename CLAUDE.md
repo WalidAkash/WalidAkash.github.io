@@ -37,7 +37,7 @@ The site serves two audiences on a shared identity: `/` forks into an industry t
 
 The site ships to two hosts with different path prefixes: Vercel serves from `/` (empty `NEXT_PUBLIC_BASE_PATH`), a GitHub Pages _project_ site serves from `/repo-name`. `next.config.ts` reads `NEXT_PUBLIC_BASE_PATH` into `basePath`.
 
-- **Assets in `public/`** (résumé PDF, favicon, profile photo, DSi logo, OG image) must be wrapped: `withBasePath('/resume.pdf')` from [src/lib/utils.ts](src/lib/utils.ts). See usages in [layout.tsx](src/app/layout.tsx), [cv.ts](src/config/cv.ts), [seo.ts](src/lib/seo.ts), [dsi-logo-mark.tsx](src/components/branding/dsi-logo-mark.tsx), [figure.tsx](src/components/content/figure.tsx).
+- **Assets in `public/`** (résumé PDF, academic CV PDF, favicon, profile photo, DSi logo, OG image) must be wrapped: `withBasePath('/resume.pdf')` from [src/lib/utils.ts](src/lib/utils.ts). See usages in [layout.tsx](src/app/layout.tsx), [cv.ts](src/config/cv.ts), [seo.ts](src/lib/seo.ts), [dsi-logo-mark.tsx](src/components/branding/dsi-logo-mark.tsx), [figure.tsx](src/components/content/figure.tsx).
 - **`next/link` hrefs must NOT be wrapped** — Next prefixes routed links itself. Double-prefixing breaks navigation.
 - `DsiLogoMark` ([dsi-logo-mark.tsx](src/components/branding/dsi-logo-mark.tsx)) and `Figure` ([figure.tsx](src/components/content/figure.tsx)) use a raw `<img>` with an `eslint-disable` comment on purpose, so the exported `src` keeps the base path. Don't "fix" these to `next/image`. Home's hero renders the profile photo again (`src/config/home.ts`'s `identity.image`, wired in `src/app/page.tsx`) — restored after Walid asked to reverse the Phase 3 drop — as a circular framed `<img>` beside the identity block on desktop, stacked above it on mobile; it also still backs the OG/social-preview fallback in `seo.ts`. The source file is ~1.9MB and unoptimized (static export, no image-optimization tooling in this repo) — a known LCP risk flagged for Walid to supply a compressed/resized replacement.
 
@@ -47,12 +47,12 @@ Structured content stays in typed `as const` config modules under `src/config/`;
 
 - [src/config/site.ts](src/config/site.ts) — site identity (`siteConfig.person`: full/short name), canonical URL, keywords, social links, `navItems` (7: Home/Work/Research/Publications/Writing/CV/Contact), `themeStorageKey`, academic IDs (ORCID/Scholar/etc., emitted into JSON-LD only when present)
 - [src/config/home.ts](src/config/home.ts) — Home's identity line + the two fork cards, nothing else
-- [src/config/work.ts](src/config/work.ts) — `/work` positioning line, DSi experience block, project index (summary only), skill map (verbatim from the résumé profile, no tiering)
-- [src/config/projects.ts](src/config/projects.ts) — `/work/[slug]` full project detail (scope/architecture/problems/debug methodology per project)
+- [src/config/work.ts](src/config/work.ts) — `/work` positioning line, DSi experience block, five experience highlights, skill map (verbatim from the résumé profile, no tiering)
+- [src/config/projects.ts](src/config/projects.ts) — the five projects behind the `/work` cards and `/work/[slug]` pages (title, optional anonymized client, summary, key-responsibilities list)
 - [src/config/research.ts](src/config/research.ts) — `/research`: statement, bridge argument, research interests, research direction, "what I bring", technical foundation table
 - [src/config/publications.ts](src/config/publications.ts) — `/publications`: citation fields, BibTeX, academic identity field definitions
-- [src/config/cv.ts](src/config/cv.ts) — `/cv`: the résumé document record, plus a placeholder note for the not-yet-existing academic CV
-- [src/config/contact.ts](src/config/contact.ts) — `/contact`: intro, industry-fit / research-fit split, direct-contact details (email/LinkedIn/GitHub/location)
+- [src/config/cv.ts](src/config/cv.ts) — the two downloadable documents (industry résumé, academic CV), used by `/cv` and the navbar's CV dropdown
+- [src/config/contact.ts](src/config/contact.ts) — `/contact`: intro, industry-fit / research-fit split, direct-contact details (email/phone/LinkedIn/GitHub/location)
 
 MDX content lives in `src/content/case-studies/*.mdx` and `src/content/writing/*.mdx` (frontmatter + body), loaded at build time via `fs` in `src/lib/content.ts` (`getAllCaseStudies`/`getCaseStudy`/`getAllPosts`/`getPost`) and rendered through `src/lib/compile-mdx.tsx` with the component map in `src/mdx-components.tsx`. `src/mdx-components.tsx` renders MDX `h1` as an `<h2>` — every MDX body mounts under a page that already owns the page's single `<h1>` via `PageHeader`, so this keeps a stray `#` in future content from producing a second `<h1>`. `_example.mdx.example` files in each `src/content/` subdirectory are authoring templates, not real content (`src/lib/content.ts` only reads `.mdx`, so `.mdx.example` is invisible to the build).
 

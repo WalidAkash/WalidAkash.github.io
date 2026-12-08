@@ -1,5 +1,4 @@
 import { siteConfig } from '@/config/site';
-import { formatYearsPlus } from '@/lib/tenure';
 
 /**
  * Home is identity + fork only (Phase 3 IA). No about/skills/projects/
@@ -12,11 +11,10 @@ export const homeContent = {
     shortName: siteConfig.person.shortName,
     roleLine:
       'Design & Verification Engineer · RISC-V vector microarchitecture · UVM Verification · FPGA Emulation & Prototyping · Researcher',
-    // Profile summary paragraph, quoted verbatim from
-    // Walid_Bin_Ataur_Rahman_Akash_profile.md §Summary (first paragraph),
-    // with the tenure figure interpolated via formatYearsPlus() rather than
-    // hardcoded, so it never goes stale.
-    credential: `A Design & Verification Engineer with over ${formatYearsPlus()} of industry experience in RTL Design & functional verification of SoCs and IPs. Strong background in RTL Design, SystemVerilog, UVM, SVA, coverage-driven verification methodologies, FPGA prototyping and emulation. Experienced in building reusable verification environments, developing test plans, writing constrained-random and directed tests, creating assertions, and performing debug at RTL and waveform level.`,
+    // "Experience Summary" from the industry résumé, verbatim. The years
+    // figure is part of that text, so update it by hand with the résumé.
+    credential:
+      'Design and Verification Engineer with 3.5+ years of experience in RTL design and functional verification of SoCs and IPs. Develops Vector instruction logic for the RISC-V SoC Vector core. Builds UVM testbenches and reusable verification IP in SystemVerilog, writes SVA checkers, and drives full functional and code coverage closure, most recently on an AXI4 memory subsystem and a PCIe Gen4 subsystem using Synopsys VIP. Also brings hands-on FPGA prototyping experience, from timing and CDC closure to DDR boot and Linux bring-up of a RISC-V SoC. Works closely with design and physical design teams from spec review through signoff.',
     // Restored to the hero per explicit request (previously dropped in the
     // Phase 3 identity+fork rewrite). Actual file is 1086x1448px.
     image: {
