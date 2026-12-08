@@ -49,7 +49,7 @@ Both audiences converge on `/` (identity + a fork into one of the two tracks) an
 
 - `/` — Home: identity line + fork into Work / Research
 - `/work` — industry positioning, experience, project index, case-studies index, skill map
-- `/work/[slug]` — project detail (three: `riscv-vector-processor`, `fpga-prototyping-riscv-soc`, `cloud-fpga-emulation-aws-f2`)
+- `/work/[slug]` — project detail (two: `riscv-vector-processor`, `fpga-prototyping-riscv-soc`)
 - `/work/case-studies` — case-studies index
 - `/work/case-studies/[slug]` — case-study detail (MDX)
 - `/research` — research statement, bridge argument, research interests, research direction, technical foundation
@@ -101,9 +101,10 @@ Both audiences converge on `/` (identity + a fork into one of the two tracks) an
 Two source profiles, split by audience — do not treat either as the single source of truth on its own:
 
 - **`Walid_Bin_Ataur_Rahman_Akash_profile.md`** — the industry résumé profile: experience, project responsibilities, and the verbatim Technical Skills list. Primary source for `/work`, `/work/[slug]`, and `/cv`'s résumé.
-- **`Walid_Bin_Ataur_Rahman_Akash_research_profile.md`** — the academic/research profile: research statement, richer project architecture detail (including the only source section written at case-study depth, §4.3 AWS F2), research interests and direction, and the publication record. Primary source for `/research`, `/publications`, `/work/[slug]` project-detail depth, and case-study content.
-- **Profile Photo:** `public/walid_akash_profile_photo.png` — no longer rendered on any page (Home dropped the photo in the identity+fork redesign); it survives only as the fallback Open Graph/social-preview image in `src/lib/seo.ts`.
+- **`Walid_Bin_Ataur_Rahman_Akash_research_profile.md`** — the academic/research profile: research statement, richer project architecture detail (including the only source section written at case-study depth, §4.3 AWS F2), research interests and direction, and the publication record. Primary source for `/research`, `/publications`, and case-study content.
+- **Profile Photo:** `public/walid_akash_profile_photo.png` — rendered as the circular hero image on Home, and also the fallback Open Graph/social-preview image in `src/lib/seo.ts`.
 - **Résumé PDF:** `public/Walid_Bin_Ataur_Rahman_Akash_Resume.pdf`, served from `/cv`.
+- **Academic CV PDF:** `public/Walid_Bin_Ataur_Rahman_Akash_Academic_CV.pdf`, served from `/cv`.
 
 ## Before Finishing Any Task
 
