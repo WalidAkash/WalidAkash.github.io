@@ -49,7 +49,7 @@ Both audiences converge on `/` (identity + a fork into one of the two tracks) an
 
 - `/` — Home: identity line + fork into Work / Research
 - `/work` — industry positioning, experience, project index, case-studies index, skill map
-- `/work/[slug]` — project detail (two: `riscv-vector-processor`, `fpga-prototyping-riscv-soc`)
+- `/work/[slug]` — project detail (five: `riscv-vector-processor`, `axi4-memory-subsystem-verification`, `pcie-gen4-vip-integration`, `axi4-verification-ip`, `fpga-prototyping-riscv-soc`)
 - `/work/case-studies` — case-studies index
 - `/work/case-studies/[slug]` — case-study detail (MDX)
 - `/research` — research statement, bridge argument, research interests, research direction, technical foundation
@@ -65,7 +65,7 @@ Both audiences converge on `/` (identity + a fork into one of the two tracks) an
 - Sticky navbar
 - Footer
 - Dark/light mode toggle
-- `CV` link (navbar + footer) to `/cv`, which hosts the résumé download
+- `CV` dropdown in the navbar (résumé and academic CV downloads); the footer links to `/cv`, which hosts the same two downloads
 - Social links
 - SEO metadata
 - Favicon

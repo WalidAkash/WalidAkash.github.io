@@ -7,15 +7,13 @@ import { withBasePath } from '@/lib/utils';
 export const cvContent = {
   resume: {
     label: 'Résumé',
-    description:
-      'Two pages, industry-facing — for design verification and hardware engineering roles.',
+    action: 'Download résumé',
     href: withBasePath('/Walid_Bin_Ataur_Rahman_Akash_Resume.pdf'),
     fileLabel: 'Walid_Bin_Ataur_Rahman_Akash_Resume.pdf',
   },
   academicCv: {
     label: 'Academic CV',
-    description:
-      'Education, publications, technical reports, and research direction — for research and admissions readers.',
+    action: 'Download academic CV',
     href: withBasePath('/Walid_Bin_Ataur_Rahman_Akash_Academic_CV.pdf'),
     fileLabel: 'Walid_Bin_Ataur_Rahman_Akash_Academic_CV.pdf',
   },

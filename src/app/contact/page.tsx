@@ -6,6 +6,7 @@ import { ExternalLinkIcon } from '@/components/icons/external-link-icon';
 import { GitHubIcon } from '@/components/icons/github-icon';
 import { LinkedInIcon } from '@/components/icons/linkedin-icon';
 import { MailIcon } from '@/components/icons/mail-icon';
+import { PhoneIcon } from '@/components/icons/phone-icon';
 import { ButtonLink } from '@/components/ui/button-link';
 import { Card } from '@/components/ui/card';
 import { Container } from '@/components/ui/container';
@@ -57,6 +58,19 @@ export default function ContactPage() {
                   <MailIcon size="sm" className="text-accent-strong shrink-0" />
                   {person.email}
                 </Link>
+              </div>
+              <div>
+                <p className="text-muted mb-1 text-sm">Phone</p>
+                <a
+                  href={`tel:${person.phone}`}
+                  className="focus-visible:outline-accent inline-flex items-center gap-2.5 text-lg font-semibold hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+                >
+                  <PhoneIcon
+                    size="sm"
+                    className="text-accent-strong shrink-0"
+                  />
+                  {person.phone}
+                </a>
               </div>
               <div>
                 <p className="text-muted mb-1 text-sm">LinkedIn</p>
